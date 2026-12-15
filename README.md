@@ -1,6 +1,6 @@
 # TBP — Trading Brothers Partners: public join site
 
-This folder is TBP's public join page for the team's opening: one self-contained `index.html` (no images or build step needed). It opens as-is in any browser. Arabic is the default language, with an English toggle.
+This folder is TBP's public join page for the team's opening: `index.html` plus `og-image.png`, the 1200x630 picture that shows when the link is shared (WhatsApp, X, Discord). No build step needed. It opens as-is in any browser. Arabic is the default language, with an English toggle.
 
 ## The two invite links
 Open `index.html`, find these two lines near the top of the `<script>` at the bottom, and paste the links between the quotes:
