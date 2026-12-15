@@ -3,7 +3,8 @@
 Live on GitHub Pages: https://tbp-tradeteam.github.io/ (repo TBP-TradeTeam/Tbp-TradeTeam.github.io, branch `main`, root).
 
 ## What's here
-- `index.html` — the full team site (home, how we work, rules, team, risk calculator). Its "Join" button opens a sheet with the WhatsApp group, Discord, Instagram and TikTok.
+- `index.html` — the full team site: home, how we work, rules, team (with WhatsApp and Discord join buttons), learn, risk calculator and FAQ. Instagram and TikTok links sit at the bottom of every screen. Its "Join" button opens a sheet with the WhatsApp group, Discord, Instagram and TikTok.
+- `learn/posts.json` + `learn/media/` — the Learn section: only educational reels and carousels already posted on Instagram (cover, video or slides, caption). To add a post, add its media to `learn/media/` and one entry to `posts.json` (same fields as the others), and set `updated` to the newest date.
 - `join/index.html` — the opening-day join page, at https://tbp-tradeteam.github.io/join/ , with WhatsApp and Discord buttons.
 - `og.png` — the share picture for the main site (logo + نتناقش · نتعلم · نتداول).
 - `og-image.png` — the share picture for the join page (الأبواب مفتوحة).
@@ -13,6 +14,7 @@ Live on GitHub Pages: https://tbp-tradeteam.github.io/ (repo TBP-TradeTeam/Tbp-T
 Both pages are bilingual: Arabic by default, with an English toggle. No build step; edit a file and push, and Pages redeploys in about a minute.
 
 ## Changing the invite links
+- Team section and Join sheet in `index.html`: search for `chat.whatsapp.com` and `discord.gg`.
 - Join page: the constants `WHATSAPP_URL` and `DISCORD_URL` near the bottom of `join/index.html`. A button hides itself if its link is empty.
 - Main site: the two links inside `<div class="links">` in `index.html` (search for `chat.whatsapp.com` and `discord.gg`).
 

@@ -1,0 +1,259 @@
+{
+ "updated": "2026-12-15",
+ "instagram": "https://www.instagram.com/tbp.tradeteam/",
+ "topics": [
+  {
+   "id": "strategy",
+   "ar": "استراتيجيات",
+   "en": "Strategies"
+  },
+  {
+   "id": "risk",
+   "ar": "إدارة المخاطر",
+   "en": "Risk"
+  },
+  {
+   "id": "glossary",
+   "ar": "قاموس",
+   "en": "Glossary"
+  },
+  {
+   "id": "myth",
+   "ar": "خرافات",
+   "en": "Myths"
+  },
+  {
+   "id": "mindset",
+   "ar": "نفسية",
+   "en": "Mindset"
+  }
+ ],
+ "posts": [
+  {
+   "id": "1213",
+   "date": "2026-12-13",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "ICT: صيد السيولة",
+   "title_en": "ICT: liquidity sweeps",
+   "body_ar": "ليش السعر يضرب وقفك… وبعدها يرجع بالاتجاه اللي توقعته؟\nفوق القمم المتساوية وتحت القيعان المتساوية تتجمع أوامر الوقف. هذي السيولة.\nالسعر يصيدها، وبعدها ينعكس ويكسر آخر قاع صغير. هنا الدخول، والوقف فوق قمة الصيد.\nعيبها: أحياناً اللي تحسبه صيد يطلع كسر حقيقي. لا تدخل قبل التأكيد.",
+   "body_en": "Liquidity sweeps: why price hits your stop and then reverses.",
+   "cover": "learn/media/1213.jpg",
+   "video": "learn/media/1213.mp4"
+  },
+  {
+   "id": "1212",
+   "date": "2026-12-12",
+   "type": "reel",
+   "topic": "myth",
+   "lang": "ar",
+   "title_ar": "خرافة: «رافعة أعلى = ربح أسرع»",
+   "title_en": "Myth: “higher leverage = faster profit”",
+   "body_ar": "«رافعة أعلى = ربح أسرع»؟ خرافة.\nالرافعة ما تغير جودة صفقتك. هي تكبّر الحجم… فتكبر الخسارة معه.\nلو فتحت بكامل رافعة 1:50، حركة 1% ضدك تاخذ نص حسابك.\nاللي يحدد خسارتك: حجم الصفقة والوقف، مو الرافعة.",
+   "body_en": "Leverage doesn’t make a trade better. It makes the size bigger, and the loss with it.",
+   "cover": "learn/media/1212.jpg",
+   "video": "learn/media/1212.mp4"
+  },
+  {
+   "id": "1208",
+   "date": "2026-12-08",
+   "type": "carousel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "تعدد الفريمات: من اليومي للـ15 دقيقة",
+   "title_en": "Multi-timeframe: from the daily to the 15-minute",
+   "body_ar": "3 فريمات… وقرار واحد.\nاليومي: وين رايح السوق؟\nالساعة أو 4 ساعات: وين ندور الدخول؟\n15 دقيقة: متى ندخل؟\nلا تدخل عكس الفريم الأكبر، وثلاث فريمات تكفي.",
+   "body_en": "Multi-timeframe analysis: from the daily to the 15-minute.",
+   "slides": [
+    "learn/media/1208-1.png",
+    "learn/media/1208-2.png",
+    "learn/media/1208-3.png",
+    "learn/media/1208-4.png",
+    "learn/media/1208-5.png",
+    "learn/media/1208-6.png",
+    "learn/media/1208-7.png"
+   ],
+   "cover": "learn/media/1208-1.png"
+  },
+  {
+   "id": "1206",
+   "date": "2026-12-06",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "شموع الانعكاس: البين بار والابتلاعية",
+   "title_en": "Reversal candles: pin bar and engulfing",
+   "body_ar": "شموع الانعكاس: البين بار والابتلاعية.\nالبين بار: ذيل طويل وجسم صغير، السعر راح لمكان وانرفض منه.\nالابتلاعية: جسمها يغطي جسم الشمعة اللي قبلها كامل، وبعكس اتجاهها.\nبس السر مو بالشكل… السر وين تطلع. عند دعم أو مقاومة لها وزن، وبنص الشارت غالباً ضجيج.\nالدخول بعد ما تقفل الشمعة، والوقف ورا الذيل.",
+   "body_en": "A long wick with a small body, or a body that swallows the one before it. What matters is where it forms.",
+   "cover": "learn/media/1206.jpg",
+   "video": "learn/media/1206.mp4"
+  },
+  {
+   "id": "1205",
+   "date": "2026-12-05",
+   "type": "reel",
+   "topic": "glossary",
+   "lang": "ar",
+   "title_ar": "قاموس المتداول: الرافعة والهامش",
+   "title_en": "Trader’s glossary: leverage and margin",
+   "body_ar": "قاموس المتداول: الرافعة والهامش.\nالرافعة: تتحكم بصفقة أكبر من رصيدك. 1:100 يعني كل $1 يحرك $100.\nالهامش: المبلغ اللي يحجزه الوسيط عشان يفتح الصفقة. صفقة $10,000 برافعة 1:100 = هامش $100.\nبس الرافعة تكبّر الربح… وتكبّر الخسارة بنفس القدر.",
+   "body_en": "Leverage lets you control a bigger position; margin is what the broker holds to open it. Leverage grows losses as much as profits.",
+   "cover": "learn/media/1205.jpg",
+   "video": "learn/media/1205.mp4"
+  },
+  {
+   "id": "1203",
+   "date": "2026-12-03",
+   "type": "reel",
+   "topic": "mindset",
+   "lang": "en",
+   "title_ar": "FOMO: the trade you didn't take",
+   "title_en": "FOMO: the trade you didn’t take",
+   "body_ar": "فاتتك الحركة؟ فيه غيرها دايم. انتظر صفقتك أنت، مو صفقتهم.",
+   "body_en": "FOMO: the trade you didn't take.\nYou watch it fly without you… so you jump in right at the top. No plan, no stop. And then it pulls back.\nMissed a move? There's always another one. Wait for your setup, not theirs.",
+   "cover": "learn/media/1203.jpg",
+   "video": "learn/media/1203.mp4"
+  },
+  {
+   "id": "1201",
+   "date": "2026-12-01",
+   "type": "carousel",
+   "topic": "risk",
+   "lang": "ar",
+   "title_ar": "وين تحط الوقف: 4 أماكن صح و2 غلط",
+   "title_en": "Where to put your stop: 4 right, 2 wrong",
+   "body_ar": "وين تحط وقف الخسارة؟\nصح: تحت آخر قاع، برا المنطقة، ورا ذيل شمعة الانعكاس، وبمسافة تتحمل الحركة العادية.\nغلط: بالضبط على الخط أو الرقم الدائري، وإنك تبعده كل ما قرّب السعر منه.\nالقاعدة: حط الوقف حيث فكرتك تصير غلط… مو حيث خسارتك تريحك.",
+   "body_en": "Where to put your stop loss: 4 right places, 2 wrong ones.",
+   "slides": [
+    "learn/media/1201-1.png",
+    "learn/media/1201-2.png",
+    "learn/media/1201-3.png",
+    "learn/media/1201-4.png",
+    "learn/media/1201-5.png",
+    "learn/media/1201-6.png",
+    "learn/media/1201-7.png",
+    "learn/media/1201-8.png"
+   ],
+   "cover": "learn/media/1201-1.png"
+  },
+  {
+   "id": "1129",
+   "date": "2026-11-29",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "الكسر وإعادة الاختبار",
+   "title_en": "Break and retest",
+   "body_ar": "الكسر وإعادة الاختبار: من أشهر طرق الدخول.\nالسعر يكسر مقاومة واضحة… أغلب الناس تلحقه فوق.\nأنت انتظره يرجع يختبر المنطقة. إذا ارتد منها وصارت دعم، هنا الدخول، والوقف تحت المنطقة.\nميزتها: وقف أقرب وعائد أكبر. عيبها: أحياناً ما يرجع أبد، وأحياناً الكسر يطلع كاذب.",
+   "body_en": "Break and retest: don't chase, wait for the test.",
+   "cover": "learn/media/1129.jpg",
+   "video": "learn/media/1129.mp4"
+  },
+  {
+   "id": "1128",
+   "date": "2026-11-28",
+   "type": "reel",
+   "topic": "myth",
+   "lang": "ar",
+   "title_ar": "خرافة: «المحترف ما يخسر»",
+   "title_en": "Myth: “pros never lose”",
+   "body_ar": "«المحترف ما يخسر»؟ خرافة.\nالمحترف يخسر صفقات كثير، بس خسارته صغيرة ومحسوبة، وربحه أكبر منها.\nمثال: يفوز في 4 من 10 بس، وكل ربح ضعف الخسارة: +8 − 6 = +2. والصافي رابح.\nاللي ما يقبل الخسارة الصغيرة… هو اللي يخسر الكبيرة.",
+   "body_en": "Pros lose plenty of trades, but each loss is small and planned, and the wins are bigger.",
+   "cover": "learn/media/1128.jpg",
+   "video": "learn/media/1128.mp4"
+  },
+  {
+   "id": "1124",
+   "date": "2026-11-24",
+   "type": "carousel",
+   "topic": "risk",
+   "lang": "ar",
+   "title_ar": "حجم اللوت: المعادلة اللي تحميك",
+   "title_en": "Lot size: the formula that protects you",
+   "body_ar": "كم لوت تدخل؟ لا تخمّن… احسبها.\nحجم اللوت = (الرصيد × نسبة المخاطرة) ÷ (الوقف بالبِب × قيمة البِب)\nمثال: $5,000 × 1% = $50. وقف 25 بِب على اليورو دولار = $250 للوت. يعني 0.20 لوت.\nوقف أبعد؟ لوت أصغر. والمخاطرة تبقى نفسها.",
+   "body_en": "Position sizing in one formula.",
+   "slides": [
+    "learn/media/1124-1.png",
+    "learn/media/1124-2.png",
+    "learn/media/1124-3.png",
+    "learn/media/1124-4.png",
+    "learn/media/1124-5.png",
+    "learn/media/1124-6.png"
+   ],
+   "cover": "learn/media/1124-1.png"
+  },
+  {
+   "id": "1122",
+   "date": "2026-11-22",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "الدعم والمقاومة: مناطق، مو خطوط",
+   "title_en": "Support and resistance: zones, not lines",
+   "body_ar": "الدعم والمقاومة… مناطق، مو خطوط.\nالسعر نادراً يرجع لنفس الرقم بالضبط، فارسمها منطقة: من أطراف الذيول لأجسام الشموع.\nكل ما تلمّست أكثر، غالباً تضعف. وإذا انكسرت، كثير يتبدل دورها.\nووقفك برا المنطقة، مو داخلها.",
+   "body_en": "Support and resistance are zones, not lines.",
+   "cover": "learn/media/1122.jpg",
+   "video": "learn/media/1122.mp4"
+  },
+  {
+   "id": "1121",
+   "date": "2026-11-21",
+   "type": "reel",
+   "topic": "glossary",
+   "lang": "ar",
+   "title_ar": "قاموس المتداول: Pip و Lot",
+   "title_en": "Trader’s glossary: pip and lot",
+   "body_ar": "قاموس المتداول: البِب واللوت.\nالبِب: أصغر حركة معيارية في السعر. في اليورو دولار = 0.0001\nاللوت الكامل = 100,000 وحدة، يعني كل بِب تقريباً $10.\nالميني (0.1) تقريباً $1 للبِب، والمايكرو (0.01) تقريباً $0.10",
+   "body_en": "A pip is the smallest standard price move. One full lot is 100,000 units, about $10 a pip on EUR/USD.",
+   "cover": "learn/media/1121.jpg",
+   "video": "learn/media/1121.mp4"
+  },
+  {
+   "id": "1119",
+   "date": "2026-11-19",
+   "type": "reel",
+   "topic": "mindset",
+   "lang": "en",
+   "title_ar": "Overtrading: the silent account killer",
+   "title_en": "Overtrading: the silent account killer",
+   "body_ar": "كثرة الصفقات ما تعني ربح أكثر. حدد لنفسك حد يومي: صفقتين أو ثلاث بالكثير.",
+   "body_en": "Overtrading: the silent account killer.\nMore trades doesn't mean more profit. Every trade pays the spread and the commission.\nBored? Bad day? You click anyway. No setup, lower quality… and the losses stack up.\nThe fix: a daily limit. 2–3 trades, max.",
+   "cover": "learn/media/1119.jpg",
+   "video": "learn/media/1119.mp4"
+  },
+  {
+   "id": "1117",
+   "date": "2026-11-17",
+   "type": "carousel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "قراءة الشمعة: 6 أشكال لازم تعرفها",
+   "title_en": "Reading candles: 6 shapes to know",
+   "body_ar": "6 أشكال شموع لازم تعرفها… ومتى تصدقها.\nدوجي، ماروبوزو، المطرقة، الشهاب، والابتلاعية بنوعيها.\nبس تذكر: الشكل لحاله ما يكفي. وين طلعت الشمعة أهم من شكلها.",
+   "body_en": "6 candlestick shapes every trader should know. Doji, marubozu, hammer, shooting star and both engulfings. Where a candle forms matters more than its shape.",
+   "slides": [
+    "learn/media/1117-1.png",
+    "learn/media/1117-2.png",
+    "learn/media/1117-3.png",
+    "learn/media/1117-4.png",
+    "learn/media/1117-5.png",
+    "learn/media/1117-6.png"
+   ],
+   "cover": "learn/media/1117-1.png"
+  },
+  {
+   "id": "1115",
+   "date": "2026-11-15",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "تتبع الترند: كيف تعرف اتجاه السوق",
+   "title_en": "Trend following: reading market direction",
+   "body_ar": "كيف تعرف اتجاه السوق… بدون ولا مؤشر؟\nقمم أعلى وقيعان أعلى = ترند صاعد. والعكس = هابط.\nتدخل مع الترند من القاع الجديد، ووقفك تحت آخر قاع. ولما ينكسر آخر قاع… توقف وراجع.\nعيبها: في السوق العرضي تعطيك إشارات كاذبة كثير.",
+   "body_en": "How to read the trend without a single indicator.",
+   "cover": "learn/media/1115.jpg",
+   "video": "learn/media/1115.mp4"
+  }
+ ]
+}

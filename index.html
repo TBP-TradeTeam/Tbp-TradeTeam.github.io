@@ -371,7 +371,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .pager__next b{font-weight:500;color:var(--paper)}
 .pager__hint{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding-inline:5px;border:1px solid var(--hair-2);border-radius:4px;font:500 11px/1 var(--f-num)}
-.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (min-width:920px){.tabbar{display:none}}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;border:0;background:none;color:var(--muted);font-size:11px;line-height:1.2;cursor:pointer;transition:color .25s}
 .tb .i{width:22px;height:22px;transition:transform .4s var(--ease-out)}
@@ -402,6 +402,114 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 @media (prefers-reduced-motion:reduce){
   .app *,.app *::before,.app *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
+/* ---------- follow row (bottom of every screen) ---------- */
+.soc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:clamp(6px,1.4vh,14px);padding-top:clamp(12px,2vh,18px);border-top:1px solid var(--hair)}
+.soc__l{font-size:13px;color:var(--muted);margin-inline-end:4px}
+.app[lang="en"] .soc__l{font-family:var(--f-en);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.soc__a{display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline:12px 14px;border:1px solid var(--hair-2);border-radius:999px;color:var(--paper);font-size:13px;text-decoration:none;transition:border-color .2s,background-color .2s,color .2s}
+.soc__a:hover{border-color:var(--rise);color:var(--rise)}
+.soc__a .i{width:18px;height:18px}
+.soc__h{margin-inline-start:auto;font-family:var(--f-num);font-size:12px;letter-spacing:.06em;color:var(--muted);text-decoration:none}
+.soc__h:hover{color:var(--rise)}
+@media (min-width:920px) and (max-width:1100px){.tab{padding-inline:12px}}
+
+/* ---------- learn ---------- */
+.lmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.lmeta b{font:500 13px/1 var(--f-num);color:var(--rise)}
+.lbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lsearch{position:relative;flex:1 1 220px;max-width:340px}
+.lsearch .i{position:absolute;top:50%;inset-inline-start:13px;width:18px;height:18px;margin-top:-9px;color:var(--muted);pointer-events:none}
+.lsearch .inp{height:42px;padding-inline-start:40px;font-family:var(--f-ar);font-size:15px}
+.app[lang="en"] .lsearch .inp{font-family:var(--f-en)}
+.lsearch .inp::placeholder{color:var(--muted);opacity:.8}
+.lfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.app[dir="rtl"] .lfil{-webkit-mask-image:linear-gradient(270deg,#000 92%,transparent);mask-image:linear-gradient(270deg,#000 92%,transparent)}
+.lfil::-webkit-scrollbar{display:none}
+.lchip{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;height:42px;padding-inline:15px;border:1px solid var(--hair-2);border-radius:999px;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.lchip:hover{border-color:var(--paper);color:var(--paper)}
+.lchip b{font:500 11px/1 var(--f-num);opacity:.75}
+.lchip[aria-pressed="true"]{border-color:var(--rise);background:var(--rise);color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media (min-width:640px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.lgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+.lcard{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;overflow:hidden;border:1px solid var(--hair);border-radius:var(--r);background:var(--ink-2);color:inherit;text-align:start;cursor:pointer;animation:rise .55s var(--ease-out) both;animation-delay:calc(var(--k,0) * 45ms);transition:border-color .3s,transform .45s var(--ease-out)}
+.still .lcard{animation:none}
+.lcard:hover{border-color:var(--rise-a);transform:translateY(-3px)}
+.lcard__m{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--graphite)}
+.lcard__m img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .7s var(--ease-out)}
+.lcard:hover .lcard__m img{transform:scale(1.045)}
+.lcard__m::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(11,15,20,.85))}
+.lbadge{position:absolute;z-index:1;top:8px;inset-inline-start:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding-inline:8px;border-radius:999px;background:rgba(11,15,20,.78);font:500 11px/1 var(--f-num);color:var(--paper);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lbadge .i{width:13px;height:13px}
+.lnew{position:absolute;z-index:1;top:8px;inset-inline-end:8px;height:24px;padding-inline:9px;border-radius:999px;background:var(--rise);font-size:11px;font-weight:500;line-height:24px;color:var(--ink)}
+.lplay{position:absolute;z-index:1;left:50%;top:50%;display:grid;place-items:center;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(39,208,127,.92);color:var(--ink);opacity:0;transform:scale(.8);transition:opacity .3s,transform .4s var(--ease-out)}
+.lplay .i{width:20px;height:20px;fill:currentColor;stroke:none;margin-left:3px}
+.lcard:hover .lplay,.lcard:focus-visible .lplay{opacity:1;transform:none}
+.lcard__b{display:grid;align-content:start;gap:5px;padding:11px 13px 14px}
+.lcard__t{margin:0;font-size:15px;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lcard__k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--rise)}
+.lcard__k time{font-family:var(--f-num);font-size:11px;color:var(--muted)}
+.lempty{grid-column:1 / -1;margin:0;padding:28px 16px;border:1px dashed var(--hair-2);border-radius:var(--r);color:var(--muted);text-align:center}
+.lnote{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+
+/* viewer */
+.lv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:clamp(8px,3vw,32px);background:rgba(7,10,13,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .3s var(--ease)}
+.lv.open{opacity:1}
+.lv__box{position:relative;display:grid;grid-template-columns:minmax(0,auto) minmax(0,400px);width:min(1060px,100%);max-height:100%;overflow:hidden;border:1px solid var(--hair-2);border-radius:10px;background:var(--ink);transform:translate3d(0,16px,0) scale(.985);transition:transform .45s var(--ease-out)}
+.lv.open .lv__box{transform:none}
+.lv__media{position:relative;display:grid;place-items:center;min-width:0;background:#06090c}
+.lv__media video{display:block;height:min(84vh,760px);max-width:100%;aspect-ratio:9/16;background:#000}
+.lv__sl{position:relative;width:min(70vh,640px);max-width:100%;aspect-ratio:3/4;overflow:hidden;direction:ltr;touch-action:pan-y}
+.lv__track{display:flex;height:100%;transition:transform .5s var(--ease-out)}
+.lv__track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lv__nav{position:absolute;top:50%;margin-top:-22px;background:rgba(11,15,20,.75)}
+.lv__nav[disabled]{opacity:0;pointer-events:none}
+.lv__nav--p{left:10px} .lv__nav--n{right:10px}
+.lv__dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;direction:ltr}
+.lv__dots i{width:16px;height:2px;border-radius:2px;background:rgba(238,242,240,.3);transition:background-color .3s,width .3s}
+.lv__dots i.on{width:28px;background:var(--rise)}
+.lv__side{display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(18px,2.4vw,28px);overflow-y:auto}
+.lv__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lv__k{font-size:13px;color:var(--rise)}
+.lv__k time{margin-inline-start:8px;font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.lv__t{margin:0;font-family:var(--f-head);font-weight:300;font-size:clamp(22px,2.2vw,30px);line-height:1.3}
+.lv__b{margin:0;color:var(--paper);opacity:.86;font-size:15px;line-height:1.85;white-space:pre-line}
+.lv__b[dir="ltr"]{text-align:left}
+.lv__alt{margin:0;padding:10px 12px;border-inline-start:2px solid var(--rise);color:var(--muted);font-size:13px;line-height:1.7;white-space:pre-line}
+.lv__note{margin:0;font-size:12px;color:var(--muted)}
+.lv__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.lv__acts .btn{min-height:44px;padding-inline:18px;font-size:14px}
+.lv__pn{display:flex;align-items:center;gap:8px}
+.lv__pn span{font-family:var(--f-num);font-size:12px;color:var(--muted);min-width:46px;text-align:center}
+@media (max-width:820px){
+  .lv{padding:0;place-items:end stretch}
+  .lv__box{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:100%;height:100%;max-height:100%;border:0;border-radius:0}
+  .lv__media video{height:56vh;width:auto}
+  .lv__sl{width:min(100%,46vh)}
+  .lv__side{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+
+
+.tjoin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:clamp(16px,2vw,24px);border-color:var(--rise-a);background:linear-gradient(135deg,var(--rise-soft),var(--ink-2) 60%)}
+.tjoin h3{margin:0;font-family:var(--f-head);font-weight:300;font-size:clamp(20px,1.9vw,26px);line-height:1.3}
+.tjoin p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tjoin__b{display:flex;flex-wrap:wrap;gap:10px}
+.tjoin__b .btn{min-height:48px}
+@media (max-width:640px){.tjoin__b,.tjoin__b .btn{width:100%}}
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px}
+@media (min-width:920px){.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}}
+.fq{border:1px solid var(--hair);border-radius:var(--r);background:var(--ink-2);transition:border-color .3s}
+.fq[open]{border-color:var(--rise-a)}
+.fq summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 18px;list-style:none;cursor:pointer;font-family:var(--f-head);font-weight:300;font-size:clamp(17px,1.5vw,20px);line-height:1.4}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary small{font-family:var(--f-num);font-size:12px;color:var(--rise)}
+.fq summary .i{margin-inline-start:auto;color:var(--muted);transition:transform .35s var(--ease-out),color .3s}
+.fq[open] summary .i{transform:rotate(45deg);color:var(--rise)}
+.fq__a{padding:0 18px 18px;padding-inline-start:48px;color:var(--muted);font-size:15px;line-height:1.8;animation:swap .45s var(--ease-out)}
+.fq__a p{margin:0}
+.fq__a .btn{margin-top:12px;min-height:44px;font-size:14px}
 </style>
 </head>
 <body>
@@ -420,7 +528,9 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
     <button class="tab" type="button" data-go="how"><span data-t="nHow">كيف نشتغل</span></button>
     <button class="tab" type="button" data-go="rules"><span data-t="nRules">القواعد</span></button>
     <button class="tab" type="button" data-go="team"><span data-t="nTeam">الفريق</span></button>
+    <button class="tab" type="button" data-go="learn"><span data-t="nLearn">تعلّم</span></button>
     <button class="tab" type="button" data-go="calc"><span data-t="nCalc">الحاسبة</span></button>
+    <button class="tab" type="button" data-go="faq"><span data-t="nFaq">أسئلة شائعة</span></button>
   </nav>
   <div class="top__end">
     <button class="pill lang" type="button" id="langBtn" aria-label="التبديل إلى الإنجليزية" data-t-aria="langAria" data-t="langBtn">EN</button>
@@ -485,6 +595,12 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
           </div>
         </div>
       </div>
+    </div>
+    <div class="soc st" style="--i:7">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
     </div>
   </div>
 </section>
@@ -554,6 +670,12 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
         </div>
       </div>
     </div>
+    <div class="soc st" style="--i:7">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
+    </div>
   </div>
 </section>
 
@@ -572,6 +694,12 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
       <li class="card rule st" style="--i:5"><svg class="rule__ic" viewBox="0 0 48 48" aria-hidden="true"><path class="dn" pathLength="1" d="M5 12l9 13 6-5 7 13"/><path pathLength="1" d="M27 33l9-13 7-10"/><path pathLength="1" d="M37 10h6v6"/></svg><h3><small>05</small><span data-t="r5t">الغلط درس</span></h3><p data-t="r5b">نتكلم عن خساراتنا بنفس الوضوح اللي نتكلم فيه عن أرباحنا.</p></li>
       <li class="card rule st" style="--i:6"><svg class="rule__ic" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="18"/><circle pathLength="1" cx="24" cy="24" r="10"/><circle pathLength="1" cx="24" cy="24" r="2.5"/></svg><h3><small>06</small><span data-t="r6t">نركز</span></h3><p data-t="r6b">القروب للنقاش والتعلم والتداول، مو للسوالف.</p></li>
     </ol>
+    <div class="soc st" style="--i:7">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
+    </div>
   </div>
 </section>
 
@@ -600,6 +728,41 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
         <p class="meet__b" data-t="m2b">استراتيجيات، وكيف يشتغل السوق، ونراجع صفقاتنا اللي فاتت.</p>
         <p class="meet__w"><bdi>DISCORD · GOOGLE MEET</bdi></p>
       </article>
+    </div>
+    <div class="card tjoin st" style="--i:6">
+      <div class="tjoin__t"><h3 data-t="tjTitle">تبي تكون معنا بالفريق؟</h3><p data-t="tjBody">ادخل قروب الواتساب أو سيرفر الديسكورد، والانضمام مجاني.</p></div>
+      <div class="tjoin__b">
+        <a class="btn btn--rise" href="https://chat.whatsapp.com/BxZM0FaNPjCBgEQog8mB18" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.2c.2 3 2.6 5.6 5.8 6.4l1-1.4-1.7-1-1 .7c-.9-.5-1.7-1.3-2.2-2.2l.7-1-1-1.7z"/></svg><span data-t="jWhatsapp">انضم لقروب الواتساب</span></a>
+        <a class="btn btn--line" href="https://discord.gg/69Raup7sJ" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c2.6-1 5.4-1 8 0M7.5 16.5c2.8 1.2 6.2 1.2 9 0"/><path d="M8 7.5L6 7c-1.6 2.6-2.4 5.4-2 8.6 1.2 1 2.4 1.6 3.5 1.9l1-1.8M16 7.5l2-.5c1.6 2.6 2.4 5.4 2 8.6-1.2 1-2.4 1.6-3.5 1.9l-1-1.8"/><circle cx="9.5" cy="12.5" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/></svg><span data-t="jDiscord">ادخل الديسكورد</span></a>
+      </div>
+    </div>
+    <div class="soc st" style="--i:7">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="pane" id="learn" aria-label="تعلّم" data-t-aria="nLearn">
+  <div class="pane__in">
+    <div class="head st">
+      <div><p class="eyebrow" data-t="nLearn">تعلّم</p><h2 class="h2" data-t="learnTitle">كل اللي نزّلناه في انستقرام، في مكان واحد</h2><p class="lmeta" id="lMeta" aria-live="polite"></p></div>
+      <p class="lede" data-t="learnLede">استراتيجيات، إدارة مخاطر، قاموس المتداول، وخرافات نكسرها. أي منشور جديد ينضاف هنا بعد ما ينزل.</p>
+    </div>
+    <div class="lbar st" style="--i:1">
+      <label class="lsearch"><span class="sr" data-t="lSearchL">ابحث في المحتوى</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="inp" id="lQ" type="search" autocomplete="off" placeholder="ابحث: وقف، رافعة، ICT…" data-t-ph="lSearchPh"></label>
+      <div class="lfil" id="lFil" role="group" aria-label="المواضيع" data-t-aria="lTopicsAria"></div>
+    </div>
+    <ul class="lgrid st" style="--i:2" id="lGrid"></ul>
+    <p class="lnote st" style="--i:3" data-t="learnNote">كل المحتوى تعليمي، مو توصية. نشرح الطريقة على شارت مرسوم أو قديم.</p>
+  <div class="soc st" style="--i:9">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
     </div>
   </div>
 </section>
@@ -665,6 +828,38 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
       </div>
     </div>
     <p class="disc st" style="--i:3" data-t="fDisc">كل اللي في الموقع للنقاش والتعلم، وما هو توصية ولا نصيحة مالية. التداول فيه مخاطرة، وقرارك مسؤوليتك.</p>
+    <div class="soc st" style="--i:7">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pane" id="faq" aria-label="أسئلة شائعة" data-t-aria="nFaq">
+  <div class="pane__in">
+    <div class="head st">
+      <div><p class="eyebrow" data-t="nFaq">أسئلة شائعة</p><h2 class="h2" data-t="faqTitle">قبل ما تنضم</h2></div>
+      <p class="lede" data-t="faqLede">أكثر الأسئلة اللي توصلنا، باختصار.</p>
+    </div>
+    <div class="faq">
+      <details class="fq st" style="--i:1"><summary><small>01</small><span data-t="q1">مين يقدر ينضم؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a1">أي أحد مهتم بالتداول ويبي يتناقش ويتعلم مع فريق، سواء كنت مبتدئ أو لك خبرة.</p></div></details>
+      <details class="fq st" style="--i:2"><summary><small>02</small><span data-t="q2">هل الانضمام برسوم؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a2">لا، الانضمام مجاني.</p></div></details>
+      <details class="fq st" style="--i:3"><summary><small>03</small><span data-t="q3">وش المستوى المطلوب؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a3">ما نطلب مستوى معين. المهم تكون جاد وتلتزم بقواعد الفريق، والمبتدئ يتعلم من النقاش ومن قسم «تعلّم».</p></div></details>
+      <details class="fq st" style="--i:4"><summary><small>04</small><span data-t="q4">أي أسواق تتداولون؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a4">أغلب نقاشنا على الذهب والفوركس، وأحياناً المؤشرات والأسهم والكريبتو.</p></div></details>
+      <details class="fq st" style="--i:5"><summary><small>05</small><span data-t="q5">تعطون توصيات؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a5">لا. كل صفقة تنطرح وتنناقش، وكل واحد يقرر لنفسه يدخل أو لا، وبأي حجم.</p></div></details>
+      <details class="fq st" style="--i:6"><summary><small>06</small><span data-t="q6">تديرون أموال أو تضمنون أرباح؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a6">لا. ما ندير أموال أحد، وما نوعد بأي أرباح. التداول فيه مخاطرة، وممكن تخسر رأس مالك.</p></div></details>
+      <details class="fq st" style="--i:7"><summary><small>07</small><span data-t="q7">وين نجتمع؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a7">اجتماع تداول يومي على Discord، وجلسات نقاش دورية على Discord وGoogle Meet، والتواصل اليومي في قروب الواتساب.</p></div></details>
+      <details class="fq st" style="--i:8"><summary><small>08</small><span data-t="q8">كيف أنضم؟</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="fq__a"><p data-t="a8">اضغط «انضم» واختر قروب الواتساب أو سيرفر الديسكورد.</p><button class="btn btn--rise" type="button" data-join><span data-t="ctaJoin">انضم لنا</span></button></div></details>
+    </div>
+  <div class="soc st" style="--i:9">
+      <span class="soc__l" data-t="followUs">تابعنا</span>
+      <a class="soc__a" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>Instagram</span></a>
+      <a class="soc__a" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span>TikTok</span></a>
+      <a class="soc__h" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener" dir="ltr">@tbp.tradeteam</a>
+    </div>
   </div>
 </section>
 
@@ -673,7 +868,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 <footer class="bottom">
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   <div class="pager">
-    <span class="pager__count"><bdi dir="ltr"><b id="pgNum">01</b> / 05</bdi></span>
+    <span class="pager__count"><bdi dir="ltr"><b id="pgNum">01</b> / <span id="pgTot">07</span></bdi></span>
     <span class="pager__hint" aria-hidden="true"><span class="kbd">←</span><span class="kbd">→</span><span data-t="kbdHint">للتنقل</span></span>
     <button class="pager__next" type="button" id="pgNext"><span data-t="nextLbl">التالي</span><b id="pgNextName">كيف نشتغل</b><span class="ibtn" aria-hidden="true"><svg class="i flip" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span></button>
   </div>
@@ -682,7 +877,9 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
     <button class="tb" type="button" data-go="how"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 6v12"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="9" width="4" height="5" rx="1"/></svg><span data-t="nHowS">كيف</span></button>
     <button class="tb" type="button" data-go="rules"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span data-t="nRules">القواعد</span></button>
     <button class="tb" type="button" data-go="team"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.1"/><path d="M3.5 19.5c.6-3.1 2.8-4.9 5.5-4.9s4.9 1.8 5.5 4.9"/><circle cx="16.6" cy="7.6" r="2.5"/><path d="M15.4 13.1c.4-.1.8-.1 1.2-.1 2.4 0 4.2 1.5 4.8 4.2"/></svg><span data-t="nTeam">الفريق</span></button>
+    <button class="tb" type="button" data-go="learn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.9 5.4-.6 8 1.2 2.6-1.8 5.2-2.1 8-1.2V19c-2.8-.9-5.4-.6-8 1.2-2.6-1.8-5.2-2.1-8-1.2z"/><path d="M12 6.7v13.5"/></svg><span data-t="nLearn">تعلّم</span></button>
     <button class="tb" type="button" data-go="calc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2"/></svg><span data-t="nCalc">الحاسبة</span></button>
+    <button class="tb" type="button" data-go="faq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 16.9h.01" stroke-width="2.2"/></svg><span data-t="nFaqS">أسئلة</span></button>
   </nav>
 </footer>
 
@@ -698,6 +895,23 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
       <a class="lnk" href="https://discord.gg/69Raup7sJ" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c2.6-1 5.4-1 8 0M7.5 16.5c2.8 1.2 6.2 1.2 9 0"/><path d="M8 7.5L6 7c-1.6 2.6-2.4 5.4-2 8.6 1.2 1 2.4 1.6 3.5 1.9l1-1.8M16 7.5l2-.5c1.6 2.6 2.4 5.4 2 8.6-1.2 1-2.4 1.6-3.5 1.9l-1-1.8"/><circle cx="9.5" cy="12.5" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/></svg><span class="lnk__txt"><b data-t="jDiscord">ادخل الديسكورد</b><span>discord.gg/69Raup7sJ</span></span><svg class="i ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       <a class="lnk" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span class="lnk__txt"><b>Instagram</b><span>@tbp.tradeteam</span></span><svg class="i ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       <a class="lnk" href="https://www.tiktok.com/@tbp.tradeteam" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.6 2.2 4.2 5 4.5"/></svg><span class="lnk__txt"><b>TikTok</b><span>@tbp.tradeteam</span></span><svg class="i ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<div class="lv" id="lv" hidden role="dialog" aria-modal="true" aria-labelledby="lvT">
+  <div class="lv__box">
+    <div class="lv__media" id="lvMedia"></div>
+    <div class="lv__side">
+      <div class="lv__top"><p class="lv__k" id="lvK" style="margin:0"></p><button class="ibtn" type="button" id="lvClose" aria-label="سكّر" data-t-aria="closeAria"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <h3 class="lv__t" id="lvT"></h3>
+      <p class="lv__b" id="lvB"></p>
+      <p class="lv__alt" id="lvAlt" hidden></p>
+      <p class="lv__note" data-t="lvNote">تعليمي، مو توصية.</p>
+      <div class="lv__acts">
+        <a class="btn btn--line" id="lvIg" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><span data-t="lvIg">شوف حسابنا في انستقرام</span></a>
+        <div class="lv__pn"><button class="ibtn" type="button" id="lvPrev" aria-label="المنشور السابق" data-t-aria="lvPrevAria"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="lvPos"></span><button class="ibtn" type="button" id="lvNext" aria-label="المنشور التالي" data-t-aria="lvNextAria"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+      </div>
     </div>
   </div>
 </div>
@@ -755,9 +969,23 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
     calcNote: 'Example numbers, change them. Size is rounded down to the nearest 0.01 lot. Check the contract size with your broker.',
     oSizeL: 'Position size', oRiskL: 'Amount at risk', oRRL: 'Risk : reward', oGainL: 'At target', oLossL: 'At stop',
     fDisc: 'Everything on this site is for discussion and learning. It is not a recommendation or financial advice. Trading carries risk, and your decision is your responsibility.',
-    kbdHint: 'to move', nextLbl: 'Next', joinTitle: 'Want to talk trades with us?', joinLede: 'Join our WhatsApp group or Discord server, and follow us on Instagram and TikTok.', jWhatsapp: 'Join the WhatsApp group', jDiscord: 'Join the Discord'
+    kbdHint: 'to move', nextLbl: 'Next', joinTitle: 'Want to talk trades with us?', joinLede: 'Join our WhatsApp group or Discord server, and follow us on Instagram and TikTok.', jWhatsapp: 'Join the WhatsApp group', jDiscord: 'Join the Discord',
+    nLearn: 'Learn', nFaq: 'FAQ', nFaqS: 'FAQ', followUs: 'Follow us',
+    learnTitle: 'Everything we’ve posted on Instagram, in one place', learnLede: 'Strategies, risk, the trader’s glossary and myths we bust. Each new post lands here once it’s out.',
+    lSearchL: 'Search the posts', learnNote: 'All of it is educational, not a recommendation. We explain each method on a drawn or past chart.',
+    lvNote: 'Educational, not a recommendation.', lvIg: 'See our Instagram',
+    faqTitle: 'Before you join', faqLede: 'The questions we get most, in short.',
+    q1: 'Who can join?', a1: 'Anyone into trading who wants to discuss and learn with a team, whether you’re new or experienced.',
+    q2: 'Does it cost anything?', a2: 'No, joining is free.',
+    q3: 'What level do I need?', a3: 'No set level. Be serious and keep to the team’s rules. Beginners learn from the discussions and from the Learn section.',
+    q4: 'Which markets do you trade?', a4: 'Mostly gold and forex, and sometimes indices, stocks and crypto.',
+    q5: 'Do you give signals?', a5: 'No. Every trade gets put on the table and discussed, and each of us decides alone: in or out, and at what size.',
+    q6: 'Do you manage money or promise profits?', a6: 'No. We manage no one’s money and promise no profits. Trading carries risk, and you can lose your capital.',
+    q7: 'Where do you meet?', a7: 'A daily trading meeting on Discord, regular discussion sessions on Discord and Google Meet, and day-to-day chat in the WhatsApp group.',
+    tjTitle: 'Want to be on the team?', tjBody: 'Join the WhatsApp group or the Discord server. Joining is free.',
+    q8: 'How do I join?', a8: 'Tap Join and pick the WhatsApp group or the Discord server.'
   };
-  var ENA = { homeAria: 'TBP, home', navAria: 'Sections', langAria: 'Switch to Arabic', prevAria: 'Previous step', nextAria: 'Next step', pauseAria: 'Pause', playAria: 'Play', closeAria: 'Close', riskChipsAria: 'Quick risk' };
+  var ENA = { homeAria: 'TBP, home', navAria: 'Sections', langAria: 'Switch to Arabic', prevAria: 'Previous step', nextAria: 'Next step', pauseAria: 'Pause', playAria: 'Play', closeAria: 'Close', riskChipsAria: 'Quick risk', lTopicsAria: 'Topics', lvPrevAria: 'Previous post', lvNextAria: 'Next post' };
   var JSX = {
     ar: { play: 'تشغيل', pause: 'إيقاف', first: 'الرئيسية', dBuy: 'شراء', dSell: 'بيع', uLot: 'لوت', uUnit: 'وحدة', eq: '= {n} وحدة', hintLot: '1 لوت = {n} وحدة', hintUnit: 'بالوحدة',
       errBal: 'اكتب رصيد ونسبة مخاطرة أكبر من صفر.', errPrice: 'اكتب سعر الدخول ووقف الخسارة.', errStop: 'وقف الخسارة لازم يختلف عن سعر الدخول.', errContract: 'اكتب حجم عقد أكبر من صفر.',
@@ -777,10 +1005,11 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   function txt(k) { var m = lang === 'en' ? EN : AR; var d = document.createElement('div'); d.innerHTML = m[k] || ''; return d.textContent; }
 
   /* ---------------- screens ---------------- */
-  var PANES = ['home', 'how', 'rules', 'team', 'calc'];
+  var PANES = ['home', 'how', 'rules', 'team', 'learn', 'calc', 'faq'];
   var stage = $('#stage'), cur = -1, outT = 0;
   var paneEls = PANES.map(function (id) { return document.getElementById(id); });
-  var navKeys = { home: 'nHome', how: 'nHow', rules: 'nRules', team: 'nTeam', calc: 'nCalc' };
+  var navKeys = { home: 'nHome', how: 'nHow', rules: 'nRules', team: 'nTeam', learn: 'nLearn', calc: 'nCalc', faq: 'nFaq' };
+  $('#pgTot').textContent = ('0' + PANES.length).slice(-2);
   function go(idx, opts) {
     opts = opts || {};
     idx = (idx + PANES.length) % PANES.length;
@@ -829,6 +1058,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 
   function typing(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA'); }
   document.addEventListener('keydown', function (e) {
+    if (L.open) { lvKey(e); return; }
     if (sheetOpen) { if (e.key === 'Escape') closeSheet(); return; }
     if (typing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     var nextKey = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight', prevKey = lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
@@ -839,7 +1069,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   var sx = 0, sy = 0, st0 = 0, swipeOk = false;
   stage.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) { swipeOk = false; return; }
-    var tg = e.target; swipeOk = !(tg.closest && tg.closest('input,select,textarea,.chips'));
+    var tg = e.target; swipeOk = !(tg.closest && tg.closest('input,select,textarea,.chips,.lfil'));
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; st0 = Date.now();
   }, { passive: true });
   stage.addEventListener('touchend', function (e) {
@@ -944,6 +1174,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   function onEnter(name) {
     clearTimeout(mT); clearTimeout(sT);
     if (name === 'home') { drawLogo(); countUp(); mi = 0; morphStep(); }
+    if (name === 'learn') loadLearn();
     if (name === 'how') {
       viz.className = 'viz'; void viz.offsetWidth;
       setPlay(!STILL);
@@ -1049,6 +1280,135 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   $('#sheetClose').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
 
+
+  /* ---------------- learn: posts already on Instagram (learn/posts.json) ---------------- */
+  var L = { data: null, topic: 'all', q: '', list: [], cur: -1, slide: 0, open: false, last: null };
+  var LX = {
+    ar: { all: 'الكل', reel: 'ريل', slides: 'صور', isNew: 'جديد', count: '{n} منشور', last: 'آخر إضافة {d}', empty: 'ما لقينا شي بهالكلمة. جرّب كلمة ثانية.', fail: 'ما قدرنا نحمّل المحتوى الحين. حدّث الصفحة.', ph: 'ابحث: وقف، رافعة، ICT…', topics: 'المواضيع', of: '{i} / {n}', open: 'افتح: {t}' },
+    en: { all: 'All', reel: 'Reel', slides: 'Slides', isNew: 'New', count: '{n} posts', last: 'Last added {d}', empty: 'Nothing matches that. Try another word.', fail: 'We couldn’t load the posts right now. Refresh the page.', ph: 'Search: stop, leverage, ICT…', topics: 'Topics', of: '{i} / {n}', open: 'Open: {t}' }
+  };
+  function lx(k) { return LX[lang][k]; }
+  var lGrid = $('#lGrid'), lFil = $('#lFil'), lQ = $('#lQ'), lMeta = $('#lMeta'), lv = $('#lv');
+  function norm(s) { return String(s || '').toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+  function fmtDate(iso) {
+    var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    try { return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ar-u-nu-latn-ca-gregory', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d); } catch (e) { return iso; }
+  }
+  function topicName(id) { var tp = (L.data.topics || []).filter(function (x) { return x.id === id; })[0]; return tp ? tp[lang] : id; }
+  function isNew(p) { var u = Date.parse(L.data.updated), d = Date.parse(p.date); return u - d <= 6 * 864e5; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tTitle(p) { return lang === 'en' ? p.title_en : p.title_ar; }
+  function svgPlay() { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'; }
+  function svgSlides() { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="12" height="13" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16"/></svg>'; }
+  function renderFil() {
+    var posts = L.data.posts, h = '', all = [{ id: 'all', n: posts.length }];
+    L.data.topics.forEach(function (tp) { var n = posts.filter(function (p) { return p.topic === tp.id; }).length; if (n) all.push({ id: tp.id, n: n }); });
+    all.forEach(function (x) { h += '<button class="lchip" type="button" data-topic="' + x.id + '" aria-pressed="' + (L.topic === x.id) + '">' + esc(x.id === 'all' ? lx('all') : topicName(x.id)) + '<b>' + x.n + '</b></button>'; });
+    lFil.innerHTML = h;
+    lFil.setAttribute('aria-label', lx('topics'));
+  }
+  function renderGrid() {
+    var q = norm(L.q.trim());
+    L.list = L.data.posts.filter(function (p) {
+      if (L.topic !== 'all' && p.topic !== L.topic) return false;
+      if (!q) return true;
+      return norm([p.title_ar, p.title_en, p.body_ar, p.body_en, topicName(p.topic)].join(' ')).indexOf(q) >= 0;
+    });
+    if (!L.list.length) { lGrid.innerHTML = '<li class="lempty">' + esc(lx('empty')) + '</li>'; return; }
+    lGrid.innerHTML = L.list.map(function (p, i) {
+      var badge = p.video ? svgPlay() + esc(lx('reel')) : svgSlides() + (p.slides || []).length;
+      return '<li><button class="lcard" type="button" data-i="' + i + '" style="--k:' + Math.min(i, 12) + '" aria-label="' + esc(lx('open').replace('{t}', tTitle(p))) + '">' +
+        '<span class="lcard__m"><img src="' + esc(p.cover) + '" alt="" loading="lazy" decoding="async"><span class="lbadge">' + badge + '</span>' +
+        (isNew(p) ? '<span class="lnew">' + esc(lx('isNew')) + '</span>' : '') + (p.video ? '<span class="lplay" aria-hidden="true">' + svgPlay() + '</span>' : '') + '</span>' +
+        '<span class="lcard__b"><span class="lcard__k"><span>' + esc(topicName(p.topic)) + '</span><time datetime="' + p.date + '">' + esc(fmtDate(p.date)) + '</time></span>' +
+        '<span class="lcard__t"' + (lang === 'en' || p.lang === 'en' ? ' dir="auto"' : '') + '>' + esc(tTitle(p)) + '</span></span></button></li>';
+    }).join('');
+  }
+  function renderMeta() {
+    var newest = L.data.posts.reduce(function (a, p) { return p.date > a ? p.date : a; }, '');
+    lMeta.innerHTML = '<b>' + esc(lx('count').replace('{n}', L.data.posts.length)) + '</b><span>·</span><span>' + esc(lx('last').replace('{d}', fmtDate(newest))) + '</span>';
+  }
+  function renderLearn() {
+    lQ.setAttribute('placeholder', lx('ph'));
+    if (!L.data) return;
+    renderFil(); renderMeta(); renderGrid();
+    if (L.open) fillLv();
+  }
+  lFil.addEventListener('click', function (e) {
+    var b = e.target.closest('.lchip'); if (!b) return;
+    L.topic = b.getAttribute('data-topic');
+    $$('.lchip', lFil).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    renderGrid();
+  });
+  var qT = 0;
+  lQ.addEventListener('input', function () { clearTimeout(qT); qT = setTimeout(function () { L.q = lQ.value; renderGrid(); }, 120); });
+  lGrid.addEventListener('click', function (e) { var b = e.target.closest('.lcard'); if (b) openLv(+b.getAttribute('data-i')); });
+  function loadLearn() {
+    if (L.data || L.loading) return; L.loading = true;
+    fetch('learn/posts.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (d) { d.posts.sort(function (a, b) { return a.date < b.date ? 1 : -1; }); L.data = d; renderLearn(); })
+      .catch(function () { lGrid.innerHTML = '<li class="lempty">' + esc(lx('fail')) + '</li>'; })
+      .then(function () { L.loading = false; });
+  }
+
+  /* viewer */
+  function fillLv() {
+    var p = L.list[L.cur]; if (!p) return;
+    var m = $('#lvMedia');
+    var vids = $$('video', m); vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    if (p.video) {
+      m.innerHTML = '<video src="' + esc(p.video) + '" poster="' + esc(p.cover) + '" controls playsinline preload="metadata"></video>';
+    } else {
+      L.slide = 0;
+      m.innerHTML = '<div class="lv__sl" id="lvSl"><div class="lv__track" id="lvTrack">' + p.slides.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + (i + 1) + ' / ' + p.slides.length + '"' + (i > 1 ? ' loading="lazy"' : '') + ' draggable="false">'; }).join('') +
+        '</div><button class="ibtn lv__nav lv__nav--p" type="button" id="lvSp" aria-label="الصورة السابقة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        '<button class="ibtn lv__nav lv__nav--n" type="button" id="lvSn" aria-label="الصورة التالية"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+        '<div class="lv__dots">' + p.slides.map(function () { return '<i></i>'; }).join('') + '</div></div>';
+      $('#lvSp').addEventListener('click', function () { setSlide(L.slide - 1); });
+      $('#lvSn').addEventListener('click', function () { setSlide(L.slide + 1); });
+      var sl = $('#lvSl'), x0 = 0, y0 = 0;
+      sl.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      sl.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setSlide(L.slide + (dx < 0 ? 1 : -1)); }, { passive: true });
+      setSlide(0);
+    }
+    var bodyMain = lang === 'en' ? p.body_en : p.body_ar, alt = lang === 'en' && p.lang === 'ar' ? '' : (lang === 'ar' && p.lang === 'en' ? p.body_en : '');
+    $('#lvK').innerHTML = esc(topicName(p.topic)) + '<time datetime="' + p.date + '">' + esc(fmtDate(p.date)) + '</time>';
+    var T = $('#lvT'); T.textContent = tTitle(p); T.setAttribute('dir', 'auto');
+    var B = $('#lvB'); B.textContent = bodyMain || p.body_ar; B.setAttribute('dir', 'auto');
+    var A = $('#lvAlt'); A.hidden = !alt; A.textContent = alt; A.setAttribute('dir', 'auto');
+    $('#lvPos').textContent = lx('of').replace('{i}', L.cur + 1).replace('{n}', L.list.length);
+    $('#lvPrev').disabled = L.cur <= 0; $('#lvNext').disabled = L.cur >= L.list.length - 1;
+  }
+  function setSlide(n) {
+    var p = L.list[L.cur]; if (!p || !p.slides) return;
+    L.slide = Math.max(0, Math.min(p.slides.length - 1, n));
+    $('#lvTrack').style.transform = 'translate3d(' + (-100 * L.slide) + '%,0,0)';
+    $$('.lv__dots i').forEach(function (d, i) { d.classList.toggle('on', i === L.slide); });
+    $('#lvSp').disabled = L.slide === 0; $('#lvSn').disabled = L.slide === p.slides.length - 1;
+  }
+  function openLv(i) {
+    L.cur = i; L.last = document.activeElement; fillLv();
+    if (!L.open) { L.open = true; lv.hidden = false; raf(function () { raf(function () { lv.classList.add('open'); }); }); }
+    setTimeout(function () { try { $('#lvClose').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeLv() {
+    if (!L.open) return; L.open = false; lv.classList.remove('open');
+    $$('video', lv).forEach(function (v) { try { v.pause(); } catch (e) {} });
+    setTimeout(function () { if (!L.open) { lv.hidden = true; $('#lvMedia').innerHTML = ''; } }, 320);
+    if (L.last) try { L.last.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function stepPost(d) { var n = L.cur + d; if (n >= 0 && n < L.list.length) { L.cur = n; fillLv(); } }
+  $('#lvClose').addEventListener('click', closeLv);
+  $('#lvPrev').addEventListener('click', function () { stepPost(-1); });
+  $('#lvNext').addEventListener('click', function () { stepPost(1); });
+  lv.addEventListener('click', function (e) { if (e.target === lv) closeLv(); });
+  function lvKey(e) {
+    if (e.key === 'Escape') { closeLv(); return; }
+    var p = L.list[L.cur]; if (!p || !p.slides || typing(e)) return;
+    if (e.key === 'ArrowRight') { setSlide(L.slide + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { setSlide(L.slide - 1); e.preventDefault(); }
+  }
+
   /* ---------------- language ---------------- */
   function applyLang(l, first) {
     lang = l === 'en' ? 'en' : 'ar';
@@ -1060,6 +1420,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
     store.set('tbp-lang', lang);
     $('#sPlay').setAttribute('aria-label', t(playing ? 'pause' : 'play'));
     renderCalc();
+    renderLearn();
     if (step) { $('#sbodyT').textContent = txt('s' + step + 't'); $('#sbodyB').textContent = txt('s' + step + 'b'); }
     $('#pgNextName').textContent = txt(navKeys[PANES[(cur + 1) % PANES.length]]);
     movePill();
@@ -1074,6 +1435,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   var h = (location.hash || '').slice(1), start = PANES.indexOf(h);
   if (start < 0) start = 0;
   go(start);
+  setTimeout(loadLearn, 1500);
   window.addEventListener('resize', movePill);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
 })();
