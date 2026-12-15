@@ -1,34 +1,30 @@
-# TBP — Trading Brothers Partners: public join site
+# TBP — Trading Brothers Partners: website
 
-This folder is TBP's public join page for the team's opening: `index.html` plus `og-image.png`, the 1200x630 picture that shows when the link is shared (WhatsApp, X, Discord). No build step needed. It opens as-is in any browser. Arabic is the default language, with an English toggle.
+Live on GitHub Pages: https://tbp-tradeteam.github.io/ (repo TBP-TradeTeam/Tbp-TradeTeam.github.io, branch `main`, root).
 
-## The two invite links
-Open `index.html`, find these two lines near the top of the `<script>` at the bottom, and paste the links between the quotes:
+## What's here
+- `index.html` — the full team site (home, how we work, rules, team, risk calculator). Its "Join" button opens a sheet with the WhatsApp group, Discord, Instagram and TikTok.
+- `join/index.html` — the opening-day join page, at https://tbp-tradeteam.github.io/join/ , with WhatsApp and Discord buttons.
+- `og.png` — the share picture for the main site (logo + نتناقش · نتعلم · نتداول).
+- `og-image.png` — the share picture for the join page (الأبواب مفتوحة).
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icons.
+- `.nojekyll` — tells GitHub Pages to serve the files as they are.
 
-```js
-const WHATSAPP_URL = "";   // WhatsApp group invite link, e.g. https://chat.whatsapp.com/...
-const DISCORD_URL = "";    // Discord server invite link, e.g. https://discord.gg/...
-```
+Both pages are bilingual: Arabic by default, with an English toggle. No build step; edit a file and push, and Pages redeploys in about a minute.
 
-Both links are already filled in (Dec 15). To change one, edit its line. A button hides itself if its link is left empty, and the page shows a "Message us on Instagram" button if both are empty.
+## Changing the invite links
+- Join page: the constants `WHATSAPP_URL` and `DISCORD_URL` near the bottom of `join/index.html`. A button hides itself if its link is empty.
+- Main site: the two links inside `<div class="links">` in `index.html` (search for `chat.whatsapp.com` and `discord.gg`).
 
-## Upload to GitHub Pages
-1. On GitHub, create a new repository (for example `tbp-site`). Public repos get Pages on the free plan.
-2. Upload `index.html` (and this README) to the root of the `main` branch: "Add file" > "Upload files".
-3. Settings > Pages > Build and deployment > Source: "Deploy from a branch", Branch: `main`, folder `/ (root)`, Save.
-4. After a minute the site is live at `https://<your-username>.github.io/tbp-site/`.
-5. Optional: add your own domain under Settings > Pages > Custom domain.
-
-To update later, edit `index.html` in the repo (or upload a new copy); Pages redeploys by itself.
-
-## الرفع على GitHub Pages (مختصر)
-1. حط رابط قروب الواتساب ورابط سيرفر الديسكورد في `WHATSAPP_URL` و `DISCORD_URL` داخل `index.html`.
-2. سوّ ريبو جديد في GitHub وارفع `index.html` في الجذر.
-3. Settings > Pages > اختر الفرع `main` والمجلد `/ (root)` واحفظ.
-4. بعد دقيقة يكون الموقع شغال على رابط github.io.
+Discord invites expire after 7 days unless the invite is set to "Never expire".
 
 ## Brand
 - Colours: ink #0B0F14, graphite #1B232D, green #27D07F, paper #EEF2F0.
-- Fonts: Tenor Sans (Latin display) + IBM Plex Sans Arabic (body), from Google Fonts.
-- Instagram: @tbp.tradeteam
-- Keep the risk line in the footer: TBP is an educational discussion team, gives no signals and manages no one's money.
+- Fonts: Tenor Sans + IBM Plex Sans Arabic (+ IBM Plex Mono for numbers on the main site), from Google Fonts.
+- Instagram and TikTok: @tbp.tradeteam
+- Keep the risk line: TBP is an educational discussion team, gives no signals and manages no one's money.
+
+## بالعربي (مختصر)
+- الموقع الكامل على الرابط الرئيسي، وصفحة الانضمام على /join.
+- لتغيير روابط الانضمام: `join/index.html` (WHATSAPP_URL و DISCORD_URL) و `index.html` (قسم الروابط).
+- أي تعديل ترفعه على فرع main يتحدث الموقع خلال دقيقة تقريباً.
