@@ -4,7 +4,7 @@ Live on GitHub Pages: https://tbp-tradeteam.github.io/ (repo TBP-TradeTeam/Tbp-T
 
 ## What's here
 - `index.html` — the full team site: home, how we work, rules, team (with WhatsApp and Discord join buttons), learn, risk calculator and FAQ. Instagram and TikTok links sit at the bottom of every screen. Its "Join" button opens a sheet with the WhatsApp group, Discord, Instagram and TikTok.
-- `learn/posts.json` + `learn/media/` — the Learn section: only educational reels and carousels already posted on Instagram (cover, video or slides, caption). To add a post, add its media to `learn/media/` and one entry to `posts.json` (same fields as the others), and set `updated` to the newest date.
+- `learn/posts.json` + `learn/media/` — the Learn section: only educational reels and carousels already posted on Instagram (cover, video or slides, caption). To add a post, add its media to `learn/media/` and one entry to `posts.json` (same fields as the others), and set `updated` to the newest date. `posts.json` also holds `quiz` (story quiz questions, image `learn/media/q-<code>.jpg`) and `glossary` (flip cards). Visitors' "seen" marks stay in their own browser. Each post has a link: `/#learn-<id>`.
 - `join/index.html` — the opening-day join page, at https://tbp-tradeteam.github.io/join/ , with WhatsApp and Discord buttons.
 - `og.png` — the share picture for the main site (logo + نتناقش · نتعلم · نتداول).
 - `og-image.png` — the share picture for the join page (الأبواب مفتوحة).

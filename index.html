@@ -497,6 +497,50 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .tjoin__b{display:flex;flex-wrap:wrap;gap:10px}
 .tjoin__b .btn{min-height:48px}
 @media (max-width:640px){.tjoin__b,.tjoin__b .btn{width:100%}}
+
+/* ---------- learn extras: progress, seen, quiz, glossary flip, share ---------- */
+.lprog{display:flex;align-items:center;gap:10px;margin-top:10px;max-width:340px;font-size:13px;color:var(--muted)}
+.lprog__bar{flex:1;height:4px;border-radius:4px;background:var(--hair-2);overflow:hidden}
+.lprog__bar i{display:block;height:100%;width:var(--w,0%);background:var(--rise);transition:width .6s var(--ease-out)}
+.lprog b{font:500 12px/1 var(--f-num);color:var(--paper)}
+.lseen{position:absolute;z-index:1;bottom:8px;inset-inline-start:8px;display:inline-flex;align-items:center;gap:4px;height:22px;padding-inline:7px;border-radius:999px;background:rgba(11,15,20,.82);font-size:11px;color:var(--rise)}
+.lseen .i{width:12px;height:12px}
+.lcard.is-seen .lcard__m img{opacity:.72}
+.lqbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding-inline:14px 16px;border:1px solid var(--rise);border-radius:999px;background:var(--rise-soft);color:var(--rise);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s}
+.lqbtn:hover{background:var(--rise);color:var(--ink)}
+.lqbtn b{font:500 11px/1 var(--f-num)}
+.lgl{display:grid;gap:10px}
+.lgl__h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:14px;color:var(--paper)}
+.lgl__h span{font-size:12px;color:var(--muted)}
+.lgl__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){.lgl__row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gcard{position:relative;height:150px;padding:0;border:0;background:none;color:inherit;text-align:start;cursor:pointer;perspective:900px}
+.gcard__in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s var(--ease-out)}
+.gcard[aria-pressed="true"] .gcard__in{transform:rotateY(180deg)}
+.gcard__f,.gcard__b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r);background:var(--ink-2);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.gcard__f b{font-family:var(--f-head);font-weight:300;font-size:clamp(24px,2.2vw,30px);line-height:1.2}
+.gcard__f small{font-family:var(--f-en);font-size:12px;letter-spacing:.12em;color:var(--rise)}
+.gcard__f em{position:absolute;bottom:10px;inset-inline-end:12px;font-style:normal;font-size:11px;color:var(--muted)}
+.gcard__b{transform:rotateY(180deg);border-color:var(--rise-a);background:var(--graphite);font-size:13px;line-height:1.65;color:var(--paper)}
+.still .gcard__in{transition:none}
+.lv__copy.done{border-color:var(--rise);color:var(--rise)}
+.qz .lv__box{grid-template-columns:minmax(0,1fr);width:min(560px,100%)}
+.qz__in{display:grid;gap:14px;padding:clamp(18px,3vw,28px);overflow-y:auto}
+.qz__img{display:block;width:100%;aspect-ratio:540/460;object-fit:cover;object-position:50% 24%;border-radius:var(--r);background:#06090c}
+.qz__q{margin:0;font-family:var(--f-head);font-weight:300;font-size:clamp(20px,2.2vw,26px);line-height:1.35}
+.qz__opts{display:grid;gap:8px}
+.qz__o{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid var(--hair-2);border-radius:var(--r);background:transparent;color:var(--paper);font-size:15px;text-align:start;cursor:pointer;transition:border-color .2s,background-color .2s}
+.qz__o:hover:not([disabled]){border-color:var(--paper)}
+.qz__o[disabled]{cursor:default}
+.qz__o.ok{border-color:var(--rise);background:var(--rise-soft);color:var(--rise)}
+.qz__o.no{border-color:var(--fall);background:var(--fall-soft);color:var(--fall)}
+.qz__fb{margin:0;font-size:14px;color:var(--muted)}
+.qz__fb b{color:var(--rise)}
+.qz__fb.bad b{color:var(--fall)}
+.qz__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qz__acts .btn{min-height:44px;font-size:14px;padding-inline:18px}
+.qz__n{margin-inline-start:auto;font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.qz__score{margin:0;font-family:var(--f-num);font-weight:200;font-size:64px;line-height:1;color:var(--rise)}
 /* ---------- faq ---------- */
 .faq{display:grid;gap:10px}
 @media (min-width:920px){.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}}
@@ -749,13 +793,15 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 <section class="pane" id="learn" aria-label="تعلّم" data-t-aria="nLearn">
   <div class="pane__in">
     <div class="head st">
-      <div><p class="eyebrow" data-t="nLearn">تعلّم</p><h2 class="h2" data-t="learnTitle">كل اللي نزّلناه في انستقرام، في مكان واحد</h2><p class="lmeta" id="lMeta" aria-live="polite"></p></div>
+      <div><p class="eyebrow" data-t="nLearn">تعلّم</p><h2 class="h2" data-t="learnTitle">كل اللي نزّلناه في انستقرام، في مكان واحد</h2><p class="lmeta" id="lMeta" aria-live="polite"></p><div class="lprog" id="lProg" hidden><span id="lProgT"></span><span class="lprog__bar"><i></i></span></div></div>
       <p class="lede" data-t="learnLede">استراتيجيات، إدارة مخاطر، قاموس المتداول، وخرافات نكسرها. أي منشور جديد ينضاف هنا بعد ما ينزل.</p>
     </div>
     <div class="lbar st" style="--i:1">
       <label class="lsearch"><span class="sr" data-t="lSearchL">ابحث في المحتوى</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="inp" id="lQ" type="search" autocomplete="off" placeholder="ابحث: وقف، رافعة، ICT…" data-t-ph="lSearchPh"></label>
       <div class="lfil" id="lFil" role="group" aria-label="المواضيع" data-t-aria="lTopicsAria"></div>
+      <button class="lqbtn" type="button" id="lQuizBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 16.9h.01" stroke-width="2.2"/></svg><span data-t="lQuiz">اختبر نفسك</span><b id="lQuizN"></b></button>
     </div>
+    <div class="lgl st" style="--i:2" id="lGl" hidden><p class="lgl__h"><span data-t="glTitle" style="font-size:14px;color:var(--paper)">قاموس سريع</span><span data-t="glHint">اضغط على الكلمة عشان تقلبها</span></p><div class="lgl__row" id="lGlRow"></div></div>
     <ul class="lgrid st" style="--i:2" id="lGrid"></ul>
     <p class="lnote st" style="--i:3" data-t="learnNote">كل المحتوى تعليمي، مو توصية. نشرح الطريقة على شارت مرسوم أو قديم.</p>
   <div class="soc st" style="--i:9">
@@ -899,6 +945,11 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   </div>
 </div>
 
+<div class="lv qz" id="qz" hidden role="dialog" aria-modal="true" aria-labelledby="qzQ">
+  <div class="lv__box">
+    <div class="qz__in" id="qzIn"></div>
+  </div>
+</div>
 <div class="lv" id="lv" hidden role="dialog" aria-modal="true" aria-labelledby="lvT">
   <div class="lv__box">
     <div class="lv__media" id="lvMedia"></div>
@@ -909,6 +960,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
       <p class="lv__alt" id="lvAlt" hidden></p>
       <p class="lv__note" data-t="lvNote">تعليمي، مو توصية.</p>
       <div class="lv__acts">
+        <button class="btn btn--line lv__copy" type="button" id="lvCopy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span id="lvCopyT">انسخ رابط المنشور</span></button>
         <a class="btn btn--line" id="lvIg" href="https://www.instagram.com/tbp.tradeteam/" target="_blank" rel="noopener"><span data-t="lvIg">شوف حسابنا في انستقرام</span></a>
         <div class="lv__pn"><button class="ibtn" type="button" id="lvPrev" aria-label="المنشور السابق" data-t-aria="lvPrevAria"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="lvPos"></span><button class="ibtn" type="button" id="lvNext" aria-label="المنشور التالي" data-t-aria="lvNextAria"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
       </div>
@@ -982,6 +1034,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
     q5: 'Do you give signals?', a5: 'No. Every trade gets put on the table and discussed, and each of us decides alone: in or out, and at what size.',
     q6: 'Do you manage money or promise profits?', a6: 'No. We manage no one’s money and promise no profits. Trading carries risk, and you can lose your capital.',
     q7: 'Where do you meet?', a7: 'A daily trading meeting on Discord, regular discussion sessions on Discord and Google Meet, and day-to-day chat in the WhatsApp group.',
+    lQuiz: 'Test yourself', glTitle: 'Quick glossary', glHint: 'Tap a word to flip it',
     tjTitle: 'Want to be on the team?', tjBody: 'Join the WhatsApp group or the Discord server. Joining is free.',
     q8: 'How do I join?', a8: 'Tap Join and pick the WhatsApp group or the Discord server.'
   };
@@ -1058,6 +1111,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 
   function typing(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA'); }
   document.addEventListener('keydown', function (e) {
+    if (Q.open) { if (e.key === 'Escape') closeQuiz(); return; }
     if (L.open) { lvKey(e); return; }
     if (sheetOpen) { if (e.key === 'Escape') closeSheet(); return; }
     if (typing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1402,6 +1456,113 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   $('#lvPrev').addEventListener('click', function () { stepPost(-1); });
   $('#lvNext').addEventListener('click', function () { stepPost(1); });
   lv.addEventListener('click', function (e) { if (e.target === lv) closeLv(); });
+
+  /* extras: seen + progress, glossary flip, share link, quiz */
+  var SEEN = (function () { try { return JSON.parse(store.get('tbp-seen') || '[]'); } catch (e) { return []; } })();
+  function isSeen(id) { return SEEN.indexOf(id) >= 0; }
+  function markSeen(id) { if (isSeen(id)) return; SEEN.push(id); store.set('tbp-seen', JSON.stringify(SEEN)); renderProg(); var c = $('.lcard[data-id="' + id + '"]'); if (c) { c.classList.add('is-seen'); if (!$('.lseen', c)) $('.lcard__m', c).insertAdjacentHTML('beforeend', seenBadge()); } }
+  var LX2 = { ar: { seen: 'شفته', prog: 'شفت {s} من {n}', copy: 'انسخ رابط المنشور', copied: 'انسخ الرابط ✓', qOf: 'سؤال {i} من {n}', right: 'صح!', wrong: 'مو صح.', ans: 'الجواب: {a}', next: 'التالي', see: 'شوف المنشور', done: 'خلصت الاختبار', score: 'جاوبت صح على {s} من {n}', again: 'عيد الاختبار', close: 'سكّر', flip: 'اضغط' },
+    en: { seen: 'Seen', prog: 'Seen {s} of {n}', copy: 'Copy post link', copied: 'Link copied ✓', qOf: 'Question {i} of {n}', right: 'Right!', wrong: 'Not quite.', ans: 'Answer: {a}', next: 'Next', see: 'See the post', done: 'Quiz done', score: 'You got {s} of {n} right', again: 'Try again', close: 'Close', flip: 'Tap' } };
+  function lx2(k) { return LX2[lang][k]; }
+  function seenBadge() { return '<span class="lseen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + esc(lx2('seen')) + '</span>'; }
+  function renderProg() {
+    if (!L.data) return;
+    var n = L.data.posts.length, sN = L.data.posts.filter(function (p) { return isSeen(p.id); }).length;
+    $('#lProg').hidden = false; $('#lProgT').innerHTML = esc(lx2('prog').replace('{s}', sN).replace('{n}', n));
+    $('.lprog__bar i').style.setProperty('--w', (n ? Math.round(sN / n * 100) : 0) + '%');
+  }
+  function decorateCards() {
+    $$('.lcard', lGrid).forEach(function (c) {
+      var p = L.list[+c.getAttribute('data-i')]; if (!p) return;
+      c.setAttribute('data-id', p.id);
+      if (isSeen(p.id)) { c.classList.add('is-seen'); $('.lcard__m', c).insertAdjacentHTML('beforeend', seenBadge()); }
+    });
+    var gl = $('#lGl'), show = (L.topic === 'all' || L.topic === 'glossary') && !L.q.trim() && (L.data.glossary || []).length;
+    gl.hidden = !show;
+  }
+  function renderGl() {
+    var g = L.data.glossary || [];
+    $('#lGlRow').innerHTML = g.map(function (x) {
+      return '<button class="gcard" type="button" aria-pressed="false" data-post="' + esc(x.post) + '"><span class="gcard__in"><span class="gcard__f"><b>' + esc(lang === 'en' ? x.term_en : x.term_ar) + '</b><small dir="ltr">' + esc(lang === 'en' ? x.term_ar : x.term_en) + '</small><em>' + esc(lx2('flip')) + ' ↻</em></span><span class="gcard__b">' + esc(lang === 'en' ? x.def_en : x.def_ar) + '</span></span></button>';
+    }).join('');
+  }
+  $('#lGlRow').addEventListener('click', function (e) { var b = e.target.closest('.gcard'); if (b) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+  var _renderGrid = renderGrid;
+  renderGrid = function () { _renderGrid(); if (L.data) decorateCards(); };
+  var _renderLearn = renderLearn;
+  renderLearn = function () {
+    _renderLearn();
+    if (!L.data) return;
+    renderProg(); renderGl();
+    var nq = (L.data.quiz || []).length; $('#lQuizBtn').hidden = !nq; $('#lQuizN').textContent = nq;
+    $('#lvCopyT').textContent = lx2('copy');
+    if (L.pending) { var id = L.pending; L.pending = null; var i = -1; L.list.forEach(function (p, k) { if (p.id === id) i = k; }); if (i >= 0) openLv(i); }
+  };
+  var _fillLv = fillLv;
+  fillLv = function () {
+    _fillLv();
+    var p = L.list[L.cur]; if (!p) return;
+    markSeen(p.id);
+    try { history.replaceState(null, '', '#learn-' + p.id); } catch (e) {}
+    var cb = $('#lvCopy'); cb.classList.remove('done'); $('#lvCopyT').textContent = lx2('copy');
+  };
+  var _closeLv = closeLv;
+  closeLv = function () { if (L.open) { try { history.replaceState(null, '', '#learn'); } catch (e) {} } _closeLv(); };
+  $('#lvClose').addEventListener('click', function () { try { history.replaceState(null, '', '#learn'); } catch (e) {} });
+  $('#lvCopy').addEventListener('click', function () {
+    var p = L.list[L.cur]; if (!p) return;
+    var url = location.href.split('#')[0] + '#learn-' + p.id, b = this;
+    function ok() { b.classList.add('done'); $('#lvCopyT').textContent = lx2('copied'); }
+    if (navigator.share && !FINE) { navigator.share({ title: tTitle(p), url: url }).then(ok, function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt && window.prompt('', url); });
+  });
+
+  var Q = { open: false, i: 0, score: 0, list: [], last: null }, qz = $('#qz'), qzIn = $('#qzIn');
+  function qText(q) { return q.q; }
+  function renderQ() {
+    var q = Q.list[Q.i];
+    if (!q) {
+      qzIn.innerHTML = '<p class="lv__k" style="margin:0">' + esc(lx2('done')) + '</p><p class="qz__score" dir="ltr">' + Q.score + '/' + Q.list.length + '</p><h3 class="qz__q" id="qzQ">' + esc(lx2('score').replace('{s}', Q.score).replace('{n}', Q.list.length)) + '</h3>' +
+        '<div class="qz__acts"><button class="btn btn--rise" type="button" data-qa="again">' + esc(lx2('again')) + '</button><button class="btn btn--line" type="button" data-qa="close">' + esc(lx2('close')) + '</button></div>';
+      return;
+    }
+    qzIn.innerHTML = '<div class="lv__top"><p class="lv__k" style="margin:0">' + esc(lx2('qOf').replace('{i}', Q.i + 1).replace('{n}', Q.list.length)) + '</p><button class="ibtn" type="button" data-qa="close" aria-label="' + esc(lx2('close')) + '"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<img class="qz__img" src="' + esc(q.image) + '" alt="">' +
+      '<h3 class="qz__q" id="qzQ" dir="auto">' + esc(qText(q)) + '</h3>' +
+      '<div class="qz__opts">' + q.options.map(function (o, k) { return '<button class="qz__o" type="button" data-o="' + k + '" dir="auto">' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<p class="qz__fb" id="qzFb" aria-live="polite"></p><div class="qz__acts" id="qzActs"></div>';
+  }
+  function openQuiz() {
+    if (!L.data || !(L.data.quiz || []).length) return;
+    Q.list = L.data.quiz.slice().sort(function () { return Math.random() - .5; }); Q.i = 0; Q.score = 0; Q.last = document.activeElement;
+    renderQ();
+    if (!Q.open) { Q.open = true; qz.hidden = false; raf(function () { raf(function () { qz.classList.add('open'); }); }); }
+  }
+  function closeQuiz() { if (!Q.open) return; Q.open = false; qz.classList.remove('open'); setTimeout(function () { if (!Q.open) qz.hidden = true; }, 320); if (Q.last) try { Q.last.focus({ preventScroll: true }); } catch (e) {} }
+  $('#lQuizBtn').addEventListener('click', openQuiz);
+  qz.addEventListener('click', function (e) {
+    if (e.target === qz) { closeQuiz(); return; }
+    var o = e.target.closest('.qz__o'), a = e.target.closest('[data-qa]');
+    if (o && !o.disabled) {
+      var q = Q.list[Q.i], k = +o.getAttribute('data-o'), right = k === q.answer;
+      if (right) Q.score++;
+      $$('.qz__o', qzIn).forEach(function (b, j) { b.disabled = true; if (j === q.answer) b.classList.add('ok'); else if (j === k) b.classList.add('no'); });
+      var fb = $('#qzFb'); fb.className = 'qz__fb' + (right ? '' : ' bad');
+      fb.innerHTML = '<b>' + esc(lx2(right ? 'right' : 'wrong')) + '</b> ' + (right ? '' : esc(lx2('ans').replace('{a}', q.options[q.answer])));
+      var post = L.data.posts.filter(function (p) { return p.id === q.post; })[0];
+      $('#qzActs').innerHTML = '<button class="btn btn--rise" type="button" data-qa="next">' + esc(lx2('next')) + '</button>' + (post ? '<button class="btn btn--line" type="button" data-qa="post">' + esc(lx2('see')) + '</button>' : '') + '<span class="qz__n" dir="ltr">' + Q.score + ' ✓</span>';
+      return;
+    }
+    if (!a) return;
+    var act = a.getAttribute('data-qa');
+    if (act === 'close') closeQuiz();
+    else if (act === 'again') { Q.i = 0; Q.score = 0; renderQ(); }
+    else if (act === 'next') { Q.i++; renderQ(); }
+    else if (act === 'post') {
+      var q2 = Q.list[Q.i]; closeQuiz(); L.topic = 'all'; L.q = ''; lQ.value = ''; renderFil(); renderGrid();
+      var idx = -1; L.list.forEach(function (p, j) { if (p.id === q2.post) idx = j; }); if (idx >= 0) setTimeout(function () { openLv(idx); }, 330);
+    }
+  });
   function lvKey(e) {
     if (e.key === 'Escape') { closeLv(); return; }
     var p = L.list[L.cur]; if (!p || !p.slides || typing(e)) return;
@@ -1433,6 +1594,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
   applyLang(bootLang, true);
   renderCalc();
   var h = (location.hash || '').slice(1), start = PANES.indexOf(h);
+  if (/^learn-\w+$/.test(h)) { start = PANES.indexOf('learn'); L.pending = h.slice(6); }
   if (start < 0) start = 0;
   go(start);
   setTimeout(loadLearn, 1500);

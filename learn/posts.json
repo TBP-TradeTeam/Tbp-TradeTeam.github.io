@@ -255,5 +255,137 @@
    "cover": "learn/media/1115.jpg",
    "video": "learn/media/1115.mp4"
   }
+ ],
+ "quiz": [
+  {
+   "id": "S1117",
+   "date": "2026-11-17",
+   "lang": "ar",
+   "q": "هذي الشمعة… وش اسمها؟",
+   "options": [
+    "مطرقة",
+    "دوجي",
+    "ماروبوزو"
+   ],
+   "answer": 0,
+   "image": "learn/media/q-S1117.jpg",
+   "post": "1117"
+  },
+  {
+   "id": "S1122",
+   "date": "2026-11-22",
+   "lang": "ar",
+   "q": "الدعم والمقاومة… خط ولا منطقة؟",
+   "options": [
+    "خط",
+    "منطقة"
+   ],
+   "answer": 1,
+   "image": "learn/media/q-S1122.jpg",
+   "post": "1122"
+  },
+  {
+   "id": "S1124",
+   "date": "2026-11-24",
+   "lang": "ar",
+   "q": "كم لوت تدخل؟",
+   "options": [
+    "0.05",
+    "0.5",
+    "0.1"
+   ],
+   "answer": 0,
+   "image": "learn/media/q-S1124.jpg",
+   "post": "1124"
+  },
+  {
+   "id": "S1201",
+   "date": "2026-12-01",
+   "lang": "ar",
+   "q": "وين تحط الوقف؟",
+   "options": [
+    "أ: داخل المنطقة",
+    "ب: فوقها",
+    "ج: تحتها"
+   ],
+   "answer": 2,
+   "image": "learn/media/q-S1201.jpg",
+   "post": "1201"
+  },
+  {
+   "id": "S1203",
+   "date": "2026-12-03",
+   "lang": "en",
+   "q": "What does FOMO stand for?",
+   "options": [
+    "Fear Of Missing Out",
+    "Fear Of Moving Orders",
+    "Follow Other Market Opinions"
+   ],
+   "answer": 0,
+   "image": "learn/media/q-S1203.jpg",
+   "post": "1203"
+  },
+  {
+   "id": "S1206",
+   "date": "2026-12-06",
+   "lang": "ar",
+   "q": "بين بار عند دعم قوي… إشارة شراء ولا بيع؟",
+   "options": [
+    "شراء",
+    "بيع"
+   ],
+   "answer": 0,
+   "image": "learn/media/q-S1206.jpg",
+   "post": "1206"
+  },
+  {
+   "id": "S1213",
+   "date": "2026-12-13",
+   "lang": "ar",
+   "q": "تحت القيعان المتساوية… وش فيه؟",
+   "options": [
+    "أوامر وقف (سيولة)",
+    "دعم قوي",
+    "ولا شي"
+   ],
+   "answer": 0,
+   "image": "learn/media/q-S1213.jpg",
+   "post": "1213"
+  }
+ ],
+ "glossary": [
+  {
+   "id": "pip",
+   "term_ar": "البِب",
+   "term_en": "Pip",
+   "def_ar": "أصغر حركة معيارية في السعر. في اليورو دولار = 0.0001",
+   "def_en": "The smallest standard price move. On EUR/USD it is 0.0001.",
+   "post": "1121"
+  },
+  {
+   "id": "lot",
+   "term_ar": "اللوت",
+   "term_en": "Lot",
+   "def_ar": "اللوت الكامل = 100,000 وحدة، يعني كل بِب تقريباً $10. الميني (0.1) تقريباً $1 للبِب، والمايكرو (0.01) تقريباً $0.10",
+   "def_en": "A full lot is 100,000 units, about $10 a pip. A mini (0.1) is about $1 a pip, a micro (0.01) about $0.10.",
+   "post": "1121"
+  },
+  {
+   "id": "leverage",
+   "term_ar": "الرافعة",
+   "term_en": "Leverage",
+   "def_ar": "تتحكم بصفقة أكبر من رصيدك. 1:100 يعني كل $1 يحرك $100. تكبّر الربح… وتكبّر الخسارة بنفس القدر.",
+   "def_en": "Control a position bigger than your balance. 1:100 means each $1 moves $100. It grows losses as much as profits.",
+   "post": "1205"
+  },
+  {
+   "id": "margin",
+   "term_ar": "الهامش",
+   "term_en": "Margin",
+   "def_ar": "المبلغ اللي يحجزه الوسيط عشان يفتح الصفقة. صفقة $10,000 برافعة 1:100 = هامش $100.",
+   "def_en": "What the broker holds to open the trade. A $10,000 position at 1:100 needs $100 of margin.",
+   "post": "1205"
+  }
  ]
 }
