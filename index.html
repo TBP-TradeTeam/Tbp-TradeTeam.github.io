@@ -1603,5 +1603,189 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 })();
 </script>
 
+<!-- Welcome card + site stats. Shown once to new visitors. Set TBP_ENDPOINT to the Google Apps Script web app URL (ends in /exec). Preview: ?welcome -->
+<style>
+.wc-back{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,15,20,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.wc-back.on{opacity:1;visibility:visible}
+.wc{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--ink-2);color:var(--paper);border:1px solid var(--hair-2);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:36px 28px 26px;font-family:var(--f-ar);line-height:1.7;isolation:isolate;transform:translateY(18px) scale(.98);transition:transform .6s var(--ease-out)}
+.wc[lang="en"]{font-family:var(--f-en);line-height:1.6}
+.wc-back.on .wc{transform:none}
+.wc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 70% at 50% -10%,var(--rise-soft),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px}
+.wc-x{position:absolute;top:14px;inset-inline-start:14px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.wc-x:hover{color:var(--paper);border-color:var(--hair-2)}
+.wc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.wc-logo{display:block;width:52px;height:52px;margin:0 auto 18px;border-radius:12px}
+.wc-k{margin:0 0 4px;text-align:center;font-family:var(--f-num);font-size:11px;letter-spacing:.32em;color:var(--rise)}
+.wc h2{margin:0 0 10px;text-align:center;font-family:var(--f-ar);font-weight:300;font-size:28px;line-height:1.3}
+.wc[lang="en"] h2{font-family:var(--f-en);font-size:24px;letter-spacing:.04em}
+.wc-sub{margin:0 auto 24px;max-width:320px;text-align:center;color:var(--muted);font-size:15px}
+.wc .row{margin:0 0 16px}
+.wc label.f{display:block;margin:0 0 7px;font-size:13px;font-weight:500;color:var(--paper)}
+.wc input[type=text],.wc input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--paper);background:var(--ink);border:1px solid var(--hair-2);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.wc input[type=email]{direction:ltr;text-align:left;font-family:var(--f-num);font-size:15px}
+.wc input::placeholder{color:var(--muted);opacity:.6}
+.wc input:focus{border-color:var(--rise);box-shadow:0 0 0 4px var(--rise-soft)}
+.wc .err{display:none;margin:6px 0 0;color:var(--fall);font-size:13px}
+.wc .bad .err{display:block}
+.wc .bad input{border-color:var(--fall)}
+.wc .ok{display:flex;gap:10px;align-items:center;margin:2px 0 18px;font-size:14px;color:var(--paper);cursor:pointer}
+.wc .ok input{margin:0;width:18px;height:18px;flex:0 0 auto;accent-color:var(--rise)}
+.wc .go{display:block;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--rise);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background-color .2s,transform .2s}
+.wc[lang="en"] .go{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.wc .go:hover{background:var(--rise-hi);transform:translateY(-1px)}
+.wc .go:disabled{opacity:.6;cursor:wait}
+.wc .later{display:block;margin:12px auto 0;padding:6px 12px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.wc .later:hover{color:var(--paper)}
+.wc .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wc .done{display:none;text-align:center;padding:6px 0 2px}
+.wc.sent form,.wc.sent .wc-intro{display:none}
+.wc.sent .done{display:block}
+.wc .done p{margin:0 0 20px;color:var(--muted)}
+@media (max-width:420px){.wc{padding:32px 20px 22px}.wc h2{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.wc-back,.wc{transition:none}}
+</style>
+<div class="wc-back" id="wc" aria-hidden="true">
+<div class="wc" role="dialog" aria-modal="true" aria-labelledby="wc-t" dir="rtl" lang="ar">
+<button class="wc-x" type="button" data-wc-close data-wa="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<img class="wc-logo" src="/favicon.svg" alt="TBP">
+<div class="wc-intro">
+<p class="wc-k" dir="ltr">TRADING BROTHERS PARTNERS</p>
+<h2 id="wc-t" data-w="title"></h2>
+<p class="wc-sub" data-w="sub"></p>
+</div>
+<form id="wc-f" novalidate>
+<div class="row" id="wc-rn">
+<label class="f" for="wc-n" data-w="name"></label>
+<input type="text" id="wc-n" name="name" autocomplete="name" maxlength="60" required>
+<p class="err" data-w="nameErr"></p>
+</div>
+<div class="row" id="wc-re">
+<label class="f" for="wc-e" data-w="email"></label>
+<input type="email" id="wc-e" name="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com" required>
+<p class="err" data-w="emailErr"></p>
+</div>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row" id="wc-rk" style="margin:0">
+<label class="ok"><input type="checkbox" id="wc-k" required><span data-w="consent"></span></label>
+<p class="err" style="margin:-12px 0 14px" data-w="consentErr"></p>
+</div>
+<button class="go" type="submit" data-w="go"></button>
+<button class="later" type="button" data-wc-close data-w="later"></button>
+</form>
+<div class="done" aria-live="polite">
+<h2><span data-w="hi"></span><span id="wc-hi"></span></h2>
+<p data-w="doneP"></p>
+<button class="go" type="button" data-wc-close data-w="browse"></button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  // Google Apps Script web app URL (ends in /exec). Empty = nothing is sent and the card stays off (except ?welcome preview).
+  var TBP_ENDPOINT='https://script.google.com/macros/s/AKfycbw78J1kKQRhwKNbNhA4Wo6apCRN3CrfYCihMohqeA7CYpZxin0Myu3RQqr_r7B5dUhCaA/exec';
+  var W={
+    ar:{title:'أهلًا فيك في TBP',sub:'اترك اسمك وإيميلك، ويوصلك جديد الفريق أول بأول: الجلسات والدروس الجديدة.',name:'الاسم',email:'الإيميل',
+      nameErr:'اكتب اسمك من فضلك.',emailErr:'الإيميل يبدو غير صحيح.',consent:'موافق يوصلني جديد TBP على إيميلي',consentErr:'نحتاج موافقتك عشان نراسلك.',
+      go:'سجّلني',later:'مو الحين',hi:'أهلًا فيك ',doneP:'وصلنا اسمك، وبنرسل لك الجديد أول ما يصير.',browse:'كمّل تصفّح الموقع',close:'سكّر'},
+    en:{title:'Welcome to TBP',sub:'Leave your name and email to hear what\u2019s new with the team: new sessions and lessons.',name:'Name',email:'Email',
+      nameErr:'Please enter your name.',emailErr:'That email doesn\u2019t look right.',consent:'I agree to get TBP news by email',consentErr:'We need your OK to email you.',
+      go:'Keep me posted',later:'Not now',hi:'Welcome, ',doneP:'Got it. We\u2019ll email you when there\u2019s something new.',browse:'Back to the site',close:'Close'}
+  };
+  var K='tbp-welcome', V='tbp-vid', back=document.getElementById('wc');
+  if(!back) return;
+  var card=back.querySelector('.wc'), f=document.getElementById('wc-f'), app=document.getElementById('app');
+  var q=new URLSearchParams(location.search), preview=q.has('welcome');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+  var vid=ls(V), first=!vid;
+  if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);ls(V,vid)}
+  function lang(){return app&&app.getAttribute('lang')==='en'?'en':'ar'}
+  function paint(){
+    var l=lang(),D=W[l];card.setAttribute('lang',l);card.setAttribute('dir',l==='en'?'ltr':'rtl');
+    card.querySelectorAll('[data-w]').forEach(function(el){el.textContent=D[el.getAttribute('data-w')]});
+    card.querySelectorAll('[data-wa]').forEach(function(el){el.setAttribute('aria-label',D[el.getAttribute('data-wa')])});
+  }
+  paint();
+  if(app&&window.MutationObserver) new MutationObserver(paint).observe(app,{attributes:true,attributeFilter:['lang']});
+
+  function send(o){
+    if(!TBP_ENDPOINT||preview) return Promise.resolve();
+    o.vid=vid;o.lang=lang();
+    return fetch(TBP_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});
+  }
+  var mobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  // Visit: one line per visit (per browser tab session).
+  if(!ss('tbp-v')){ss('tbp-v','1');
+    send({type:'visit',first:first,device:mobile?'mobile':'desktop',ref:document.referrer.slice(0,200),src:(q.get('src')||q.get('utm_source')||'').slice(0,40),path:location.pathname+location.hash});}
+  // Screens: count each screen once per session.
+  var seen={}, views=0;
+  function screen(id){
+    views++; if(views===2) soon(2500);
+    if(seen[id]) return; seen[id]=1;
+    var k='tbp-s-'+id; if(ss(k)) return; ss(k,'1'); send({type:'screen',screen:id});
+  }
+  ['home','how','rules','team','learn','calc','faq'].forEach(function(id){
+    var p=document.getElementById(id); if(!p) return;
+    if(p.classList.contains('on')) screen(id);
+    if(window.MutationObserver) new MutationObserver(function(){if(p.classList.contains('on')) screen(id)}).observe(p,{attributes:true,attributeFilter:['class']});
+  });
+  // Join / follow clicks.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.href, n=/whatsapp/.test(h)?'whatsapp':/discord/.test(h)?'discord':/instagram/.test(h)?'instagram':/tiktok/.test(h)?'tiktok':'';
+    if(n) send({type:'click',target:n});
+  },true);
+
+  var re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var nm=document.getElementById('wc-n'), em=document.getElementById('wc-e'), ok=document.getElementById('wc-k'), tried=false;
+  function mark(id,bad){document.getElementById(id).classList.toggle('bad',bad)}
+  function check(soft){
+    if(soft&&!tried) return true;
+    var n=nm.value.trim().length>=2, m=re.test(em.value.trim()), k=ok.checked;
+    mark('wc-rn',!n);mark('wc-re',!m);mark('wc-rk',!k);return n&&m&&k;
+  }
+  [nm,em,ok].forEach(function(el){el.addEventListener('input',function(){check(true)});el.addEventListener('change',function(){check(true)})});
+
+  var last=null, shown=false;
+  function busy(){return document.querySelector('#sheet:not([hidden]),#lv:not([hidden]),#qz:not([hidden])')}
+  function open(){
+    if(shown) return; if(busy()&&!preview){setTimeout(open,4000);return}
+    shown=true;last=document.activeElement;paint();back.classList.add('on');back.setAttribute('aria-hidden','false');
+    setTimeout(function(){try{nm.focus({preventScroll:true})}catch(e){}},450);
+  }
+  function close(){back.classList.remove('on');back.setAttribute('aria-hidden','true');
+    if(ls(K)!=='done') ls(K,'later:'+Date.now()); if(last&&last.focus) last.focus()}
+  back.querySelectorAll('[data-wc-close]').forEach(function(b){b.addEventListener('click',close)});
+  back.addEventListener('click',function(e){if(e.target===back) close()});
+  document.addEventListener('keydown',function(e){
+    if(!back.classList.contains('on')) return;
+    e.stopPropagation();
+    if(e.key==='Escape') close();
+    if(e.key==='Tab'){var a=[].filter.call(card.querySelectorAll('button,input:not(.hp)'),function(x){return x.offsetParent!==null});
+      if(!a.length) return; var i=a.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus()} else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}
+  },true);
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();tried=true;if(!check()) return;
+    var btn=f.querySelector('.go');btn.disabled=true;
+    var name=nm.value.trim().replace(/\s+/g,' ').slice(0,60);
+    send({type:'signup',name:name,email:em.value.trim().toLowerCase().slice(0,120),consent:true,website:f.website.value})
+      .catch(function(){}).then(function(){
+        if(!preview) ls(K,'done');
+        document.getElementById('wc-hi').textContent=name.split(' ')[0];
+        card.classList.add('sent');btn.disabled=false;
+      });
+  });
+
+  // Gentle timing: after 12 s on the site, or a moment after the visitor opens a second screen.
+  // Once only: never again after sign-up; again after 30 days if closed.
+  var st=ls(K)||'', skipped=st.indexOf('later:')===0&&Date.now()-(+st.slice(6))<30*864e5;
+  var allowed=preview||(TBP_ENDPOINT&&st!=='done'&&!skipped);
+  function soon(ms){if(allowed) setTimeout(open,ms)}
+  if(preview) setTimeout(open,400); else soon(12000);
+})();
+</script>
+
 </body>
 </html>
