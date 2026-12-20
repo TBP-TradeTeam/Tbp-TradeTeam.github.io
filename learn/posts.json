@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-20",
  "instagram": "https://www.instagram.com/tbp.tradeteam/",
  "topics": [
   {
@@ -29,6 +29,32 @@
   }
  ],
  "posts": [
+  {
+   "id": "1220",
+   "date": "2026-12-20",
+   "type": "reel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "ICT: الفجوة FVG",
+   "title_en": "ICT: Fair Value Gap (FVG)",
+   "body_ar": "الفجوة السعرية FVG.\nثلاث شمعات، الوسطى قوية جداً، وذيل الأولى ما يلمس ذيل الثالثة. المسافة بينهم هي الفجوة.\nالسعر كثير يرجع لها. تدخل منها بنفس اتجاه الحركة، والوقف تحت الشمعة الأولى.\nعيبها: الفجوات كثيرة ومو كلها تشتغل. أقواها اللي مع الاتجاه وبعد صيد سيولة.",
+   "body_en": "Fair Value Gap: an entry zone, not a reason on its own.",
+   "cover": "learn/media/1220.jpg",
+   "video": "learn/media/1220.mp4"
+  },
+  {
+   "id": "1219",
+   "date": "2026-12-19",
+   "type": "reel",
+   "topic": "glossary",
+   "lang": "en",
+   "title_ar": "Trader's Dictionary: Spread & Swap",
+   "title_en": "Trader’s glossary: spread and swap",
+   "body_ar": "السبريد والسواب: تكاليف صغيرة تتجمع مع كل صفقة.",
+   "body_en": "Trader's Dictionary: spread and swap.\nSpread: the gap between the buy and sell price. You pay it on entry, and it widens on news and at the daily rollover.\nSwap: interest you earn or pay when you hold overnight. With most brokers, Wednesday counts three times.\nSmall costs… that add up.",
+   "cover": "learn/media/1219.jpg",
+   "video": "learn/media/1219.mp4"
+  },
   {
    "id": "1213",
    "date": "2026-12-13",
@@ -352,6 +378,20 @@
    "answer": 0,
    "image": "learn/media/q-S1213.jpg",
    "post": "1213"
+  },
+  {
+   "id": "S1220",
+   "date": "2026-12-20",
+   "lang": "ar",
+   "q": "الفجوة FVG تتكون من كم شمعة؟",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "image": "learn/media/q-S1220.jpg",
+   "post": "1220"
   }
  ],
  "glossary": [
@@ -386,6 +426,22 @@
    "def_ar": "المبلغ اللي يحجزه الوسيط عشان يفتح الصفقة. صفقة $10,000 برافعة 1:100 = هامش $100.",
    "def_en": "What the broker holds to open the trade. A $10,000 position at 1:100 needs $100 of margin.",
    "post": "1205"
+  },
+  {
+   "id": "spread",
+   "term_ar": "السبريد",
+   "term_en": "Spread",
+   "def_ar": "الفرق بين سعر الشراء وسعر البيع. تدفعه مع كل دخول، ويتسع وقت الأخبار وعند التبييت اليومي.",
+   "def_en": "The gap between the buy and sell price. You pay it on entry, and it widens on news and at the daily rollover.",
+   "post": "1219"
+  },
+  {
+   "id": "swap",
+   "term_ar": "السواب",
+   "term_en": "Swap",
+   "def_ar": "فائدة تكسبها أو تدفعها لما تبيّت الصفقة لليوم الثاني. عند أغلب الوسطاء يوم الأربعاء يُحسب ثلاث مرات.",
+   "def_en": "Interest you earn or pay when you hold overnight. With most brokers, Wednesday counts three times.",
+   "post": "1219"
   }
  ]
 }
