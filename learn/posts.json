@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "instagram": "https://www.instagram.com/tbp.tradeteam/",
  "topics": [
   {
@@ -29,6 +29,26 @@
   }
  ],
  "posts": [
+  {
+   "id": "1222",
+   "date": "2026-12-22",
+   "type": "carousel",
+   "topic": "strategy",
+   "lang": "ar",
+   "title_ar": "كسر الهيكل BOS و CHoCH",
+   "title_en": "Break of structure vs change of character",
+   "body_ar": "BOS ولا CHoCH؟\nBOS: كسر بنفس اتجاه الترند. الترند مستمر.\nCHoCH: كسر آخر قاع أعلى في الصاعد. أول تحذير إن الترند ممكن ينقلب.\nوالكسر بإغلاق شمعة، مو بذيل.",
+   "body_en": "Break of structure vs change of character.",
+   "slides": [
+    "learn/media/1222-1.png",
+    "learn/media/1222-2.png",
+    "learn/media/1222-3.png",
+    "learn/media/1222-4.png",
+    "learn/media/1222-5.png",
+    "learn/media/1222-6.png"
+   ],
+   "cover": "learn/media/1222-1.png"
+  },
   {
    "id": "1220",
    "date": "2026-12-20",
@@ -392,6 +412,19 @@
    "answer": 1,
    "image": "learn/media/q-S1220.jpg",
    "post": "1220"
+  },
+  {
+   "id": "S1222",
+   "date": "2026-12-22",
+   "lang": "ar",
+   "q": "كسر آخر قاع أعلى… BOS ولا CHoCH؟",
+   "options": [
+    "BOS",
+    "CHoCH"
+   ],
+   "answer": 1,
+   "image": "learn/media/q-S1222.jpg",
+   "post": "1222"
   }
  ],
  "glossary": [
