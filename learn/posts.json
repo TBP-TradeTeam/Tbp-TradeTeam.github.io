@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "instagram": "https://www.instagram.com/tbp.tradeteam/",
  "topics": [
   {
@@ -29,6 +29,19 @@
   }
  ],
  "posts": [
+  {
+   "id": "1224",
+   "date": "2026-12-24",
+   "type": "reel",
+   "topic": "mindset",
+   "lang": "en",
+   "title_ar": "Discipline beats talent",
+   "title_en": "Discipline beats talent",
+   "body_ar": "الانضباط يغلب الموهبة: نفس المخاطرة، نفس القائمة، حتى بعد ثلاث خسائر.",
+   "body_en": "Discipline beats talent.\nThe best analysis means nothing if you break your own rules.\nSame risk. Same checklist. Even after three losses in a row.\nTalent finds the trade. Discipline keeps the account alive.",
+   "cover": "learn/media/1224.jpg",
+   "video": "learn/media/1224.mp4"
+  },
   {
    "id": "1222",
    "date": "2026-12-22",
